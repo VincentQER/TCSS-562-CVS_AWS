@@ -1,0 +1,4 @@
+{
+  "FunctionName": "tcss562-sync-rds-admin-once",
+  "ReservedConcurrentExecutions": 1
+}

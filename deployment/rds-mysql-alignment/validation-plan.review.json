@@ -1,0 +1,52 @@
+{
+  "status": "LOCAL_DOUBLES_VALIDATED_CLOUD_VALIDATION_PENDING",
+  "platform": "RDS_MYSQL_COMMUNITY_NOT_AURORA",
+  "prePrepareReadOnlyGates": [
+    "Exact account/profile/region",
+    "No unresolved lock; one exclusive client",
+    "New endpoint/schema and exact new Secret ARNs verified in ALL database handlers before any Prepare",
+    "Engine mysql 8.4.11; class db.m7g.xlarge; Single-AZ; allocated storage 20 GiB gp3",
+    "Category 1 business-result settings explicitly agreed; category 2 defaults recorded; category 3 independent secure connections verified",
+    "TLS cipher/version and VERIFY_IDENTITY hostname validated",
+    "No pending incompatible modification; InnoDB tables; original SQL hash and duplicate behavior",
+    "Versioned code/config/package hashes and unresolved UpdateFunctionCode permission cleared",
+    "CONFIRMED target: 20 GiB gp3, included 3000 IOPS / 125 MiB/s, no extra performance. Check new local resource metadata after creation; no renewed Joe confirmation or automatic growth"
+  ],
+  "authorizedFuture1k": {
+    "rows": 998,
+    "batches": [
+      200,
+      200,
+      200,
+      200,
+      198
+    ],
+    "prepareCalls": 1,
+    "serial": true,
+    "loadRetry": false,
+    "queries": [
+      "overall",
+      "state",
+      "hospital"
+    ],
+    "expectedGroupCounts": [
+      1,
+      36,
+      1
+    ],
+    "totalAmount": "14493.04",
+    "processingSamples": {
+      "transform": 5,
+      "load": 5,
+      "query": 3
+    },
+    "handoffSamples": 5
+  },
+  "independentVerification": [
+    "Existing CSV/Decimal 1K verifier freshly recomputes reference and checks all groups",
+    "Add new RDS metadata/provenance gate before treating saved data as an RDS result",
+    "100K reference verifier currently hard-coded; generalize dataset assumptions with tests and match actual MySQL 8.4.11 collation before any separately authorized larger run"
+  ],
+  "failureBehavior": "Stop; retain lock/raw evidence; no repeat Prepare or uncertain commit retry",
+  "oldAuroraTimings": "Historical only, never attributed to the new RDS configuration"
+}

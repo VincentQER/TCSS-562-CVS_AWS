@@ -38,19 +38,33 @@ public final class JdbcLoadService {
     private static final Pattern IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z0-9_]{0,63}");
     private final ConnectionFactory connections;
     private final String insertSql;
+    private final boolean sourceRequired;
 
     public JdbcLoadService(ConnectionFactory connections, String table) {
+        this(connections, table, false);
+    }
+
+    /** Round-schema mode adds provenance without changing the 75-field payload. */
+    public JdbcLoadService(ConnectionFactory connections, String table, boolean sourceRequired) {
         if (table == null || !IDENTIFIER.matcher(table).matches()) {
             throw new IllegalArgumentException("Invalid configured table identifier");
         }
         this.connections = connections;
-        String columns = "`run_id`, " + PaymentSchema.JSON_FIELDS.stream()
+        this.sourceRequired = sourceRequired;
+        String columns = "`run_id`, " + (sourceRequired ? "`source_object_key`, " : "") + PaymentSchema.JSON_FIELDS.stream()
             .map(field -> "`" + field + "`").collect(Collectors.joining(", "));
         this.insertSql = "INSERT INTO `" + table + "` (" + columns + ") VALUES ("
-            + String.join(", ", Collections.nCopies(76, "?")) + ")";
+            + String.join(", ", Collections.nCopies(sourceRequired ? 77 : 76, "?")) + ")";
     }
 
     public int load(String runId, List<Map<String, String>> records) throws LoadFailure {
+        return load(runId, null, records);
+    }
+
+    public int load(String runId, String sourceObjectKey, List<Map<String, String>> records) throws LoadFailure {
+        if (sourceRequired && (sourceObjectKey == null || sourceObjectKey.isBlank() || sourceObjectKey.length() > 1024)) {
+            throw new IllegalArgumentException("A source object key of at most 1024 characters is required");
+        }
         if (runId == null || runId.isBlank()) {
             throw new IllegalArgumentException("A nonblank run_id is required");
         }
@@ -78,7 +92,8 @@ public final class JdbcLoadService {
             try (var statement = connection.prepareStatement(insertSql)) {
                 for (List<String> values : rows) {
                     statement.setString(1, runId);
-                    for (int i = 0; i < 75; i++) statement.setString(i + 2, values.get(i));
+                    if (sourceRequired) statement.setString(2, sourceObjectKey);
+                    for (int i = 0; i < 75; i++) statement.setString(i + (sourceRequired ? 3 : 2), values.get(i));
                     statement.addBatch();
                 }
                 int[] counts = statement.executeBatch();

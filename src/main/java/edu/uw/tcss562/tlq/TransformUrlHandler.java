@@ -36,6 +36,12 @@ public final class TransformUrlHandler implements RequestHandler<Map<String, Obj
 
     @Override
     public Map<String, Object> handleRequest(Map<String, Object> event, Context context) {
+        long entryEpochMs = System.currentTimeMillis();
+        long startNs = System.nanoTime();
+        return HandlerTiming.measure("transform", event, entryEpochMs, startNs, maxResponseBytes, () -> processRequest(event, context));
+    }
+
+    private Map<String, Object> processRequest(Map<String, Object> event, Context context) {
         try {
             JsonNode request = mapper.valueToTree(event);
             if (request == null || !request.isObject()) {

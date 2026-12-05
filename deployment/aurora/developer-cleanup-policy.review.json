@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "lambda:DeleteFunction",
+        "lambda:DeleteFunctionUrlConfig",
+        "lambda:GetFunction",
+        "lambda:GetFunctionUrlConfig"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:DeleteLogGroup"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    }
+  ]
+}

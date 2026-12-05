@@ -1,0 +1,91 @@
+{
+  "status": "IMPLEMENTED_PROFILE_CONFIGURATION_TEMPLATE_NOT_DEPLOYED",
+  "warning": "Fill exact endpoint/Secret ARNs only after authorization. Set every RDS environment field explicitly. Unknown database settings block the client gate.",
+  "functions": {
+    "transform": {
+      "handler": "edu.uw.tcss562.tlq.TransformUrlHandler::handleRequest",
+      "dbEnvironmentChanges": {},
+      "keepUnchanged": [
+        "runtime java21",
+        "architecture x86_64",
+        "memory/timeout reviewed baseline",
+        "IAM-authenticated BUFFERED Function URL",
+        "serial 200-row client",
+        "custom handler timing"
+      ],
+      "requiredLocalImplementation": []
+    },
+    "load": {
+      "handler": "edu.uw.tcss562.tlq.LoadUrlHandler::handleRequest",
+      "dbEnvironmentChanges": {
+        "DB_HOST": null,
+        "DB_PORT": "3306",
+        "DB_NAME": "tcss562_sync_rds_v1",
+        "DB_TABLE": "payments_raw",
+        "DB_SSL_MODE": "VERIFY_IDENTITY",
+        "DB_SECRET_ARN": null,
+        "DB_SECRET_REGION": "us-east-2",
+        "TLQ_DB_PROFILE": "rds-mysql-v1",
+        "TLQ_DB_ROLE": "load",
+        "TLQ_RDS_EXPECTED_HOST": null
+      },
+      "keepUnchanged": [
+        "runtime java21",
+        "architecture x86_64",
+        "memory/timeout reviewed baseline",
+        "IAM-authenticated BUFFERED Function URL",
+        "serial 200-row client",
+        "custom handler timing"
+      ],
+      "requiredLocalImplementation": []
+    },
+    "query": {
+      "handler": "edu.uw.tcss562.tlq.QueryUrlHandler::handleRequest",
+      "dbEnvironmentChanges": {
+        "DB_HOST": null,
+        "DB_PORT": "3306",
+        "DB_NAME": "tcss562_sync_rds_v1",
+        "DB_TABLE": "payments_raw",
+        "DB_SSL_MODE": "VERIFY_IDENTITY",
+        "DB_SECRET_ARN": null,
+        "DB_SECRET_REGION": "us-east-2",
+        "TLQ_DB_PROFILE": "rds-mysql-v1",
+        "TLQ_DB_ROLE": "query",
+        "TLQ_RDS_EXPECTED_HOST": null
+      },
+      "keepUnchanged": [
+        "runtime java21",
+        "architecture x86_64",
+        "memory/timeout reviewed baseline",
+        "IAM-authenticated BUFFERED Function URL",
+        "serial 200-row client",
+        "custom handler timing"
+      ],
+      "requiredLocalImplementation": []
+    },
+    "prepare": {
+      "handler": "edu.uw.tcss562.tlq.RoundPrepareUrlHandler::handleRequest",
+      "dbEnvironmentChanges": {
+        "DB_HOST": null,
+        "DB_PORT": "3306",
+        "DB_NAME": "tcss562_sync_rds_v1",
+        "DB_TABLE": "payments_raw",
+        "DB_SSL_MODE": "VERIFY_IDENTITY",
+        "DB_SECRET_ARN": null,
+        "DB_SECRET_REGION": "us-east-2",
+        "TLQ_DB_PROFILE": "rds-mysql-v1",
+        "TLQ_DB_ROLE": "prepare",
+        "TLQ_RDS_EXPECTED_HOST": null
+      },
+      "keepUnchanged": [
+        "runtime java21",
+        "architecture x86_64",
+        "memory/timeout reviewed baseline",
+        "IAM-authenticated BUFFERED Function URL",
+        "serial 200-row client",
+        "custom handler timing"
+      ],
+      "requiredLocalImplementation": []
+    }
+  }
+}

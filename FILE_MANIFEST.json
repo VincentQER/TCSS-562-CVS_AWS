@@ -1,0 +1,1435 @@
+{
+  "scope": "All submitted files except this manifest itself",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 17,
+      "sha256": "1d5d71dcc6ccd28ab46a335349ecc74742ca4b81f4fcad212f8d134f70f1f13e"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 607,
+      "sha256": "b32b49d25d99ea42840f186dfe9f085cfff7077c2267da5db6128bf0232289b9"
+    },
+    {
+      "path": "ACCEPTANCE.md",
+      "bytes": 4332,
+      "sha256": "5fca4f8d206ce0228037fc5e2fa02d912447b5e11252b5b9ede51dd44adb7ddb"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1408,
+      "sha256": "5a3bb8985942e1357a987b2faa435b8e60e7af982b9732a5531c2419025b7439"
+    },
+    {
+      "path": "AUDIT.md",
+      "bytes": 3710,
+      "sha256": "81b619a1281284a1801fb9b25bed4d979a7102edb31a63da71915024b6477a6f"
+    },
+    {
+      "path": "CONFIGURATION.md",
+      "bytes": 2764,
+      "sha256": "e0db29cb8653c5cdf9ce45d66e233ff60e2f75347df0bc1dcd593d27e0d0e05a"
+    },
+    {
+      "path": "deployment/aurora/admin-foundation.template.json",
+      "bytes": 12374,
+      "sha256": "c87cfc471fe1c6102e47740b67d3e8710ab6f3a59c21d8538b09093f763b6a46"
+    },
+    {
+      "path": "deployment/aurora/admin.py",
+      "bytes": 167,
+      "sha256": "7ffae870047ff804e4b5c1c1953af425b7ed72b33e7918c76943ba9a7e94745c"
+    },
+    {
+      "path": "deployment/aurora/administrator-bootstrap-policy.review.json",
+      "bytes": 2837,
+      "sha256": "7ae061fbc4cd7b611181f8bdc016392429c395fdb7e184b081221c883c39df2a"
+    },
+    {
+      "path": "deployment/aurora/administrator-cleanup-policy.review.json",
+      "bytes": 5662,
+      "sha256": "1653f8162cc91791259480a1490dbf83149b2c4bf22ea10d012977abdb22e339"
+    },
+    {
+      "path": "deployment/aurora/administrator-infrastructure-policy.review.json",
+      "bytes": 7280,
+      "sha256": "e731b2428189013d07a62f16040ff1a476ba8f607180db1809bf80fe13702860"
+    },
+    {
+      "path": "deployment/aurora/administrator-init-policy.review.json",
+      "bytes": 2187,
+      "sha256": "309f61a5aa62360de137145d002b90a0f628543e4a22f15a507082fcc4ddf020"
+    },
+    {
+      "path": "deployment/aurora/check_spec.py",
+      "bytes": 1625,
+      "sha256": "d3d6826abf7c06eac1704b3a10b18b9987d7d51fd9e69d955d8427533a4ccada"
+    },
+    {
+      "path": "deployment/aurora/config.example.json",
+      "bytes": 283,
+      "sha256": "5fd1321c1a0a0cb5a8178d7225b4a3d031892605890c8ec547cec0069962b9aa"
+    },
+    {
+      "path": "deployment/aurora/CONFIGURATION_REVIEW.md",
+      "bytes": 10494,
+      "sha256": "1b5956ac6cb4ff9cb785099b8b12de7a0ea59ea3c7e6f6b0922383cac08dbad0"
+    },
+    {
+      "path": "deployment/aurora/create.sh",
+      "bytes": 269,
+      "sha256": "8479de805466eeef9a7dd17af9d58148c941a05b71c20b57adb395ed54b363fc"
+    },
+    {
+      "path": "deployment/aurora/deploy.py",
+      "bytes": 25104,
+      "sha256": "a6ce2fd2782b8dd07153f2c967b618dd3db94b13f098e97f7660ae0a22a3c439"
+    },
+    {
+      "path": "deployment/aurora/developer-cleanup-policy.review.json",
+      "bytes": 1177,
+      "sha256": "fe387ecbbd7a947d93db9393fdd7106ddb85ac5708f2aced4f5679185eb3268d"
+    },
+    {
+      "path": "deployment/aurora/developer-functions-policy.review.json",
+      "bytes": 4247,
+      "sha256": "2bcd8a1ba6a06ec8655049f3618b889a0f514fb5b15600becf9b134bcfed0e34"
+    },
+    {
+      "path": "deployment/aurora/developer-infrastructure-policy.review.json",
+      "bytes": 487,
+      "sha256": "3555d4af5673af2ddbf1a8ad1ad8dd0c27f380ffb24911337429381b473524d7"
+    },
+    {
+      "path": "deployment/aurora/generate_templates.py",
+      "bytes": 16028,
+      "sha256": "1c9262f8839bd0ff09e891a27b6bbb8cc62ebc988decae4f3cc81bc5e3fd1f84"
+    },
+    {
+      "path": "deployment/aurora/infrastructure.template.json",
+      "bytes": 8022,
+      "sha256": "edf77d4b8b0817bb97ac20a9484fe3aaa1917ea3d0d3fbdc252e51782f010810"
+    },
+    {
+      "path": "deployment/aurora/OHIO_ROUND_UPGRADE_PLAN.md",
+      "bytes": 14811,
+      "sha256": "9cfbc844c420eeb1b88bbe21a4c71a10f74990a8b25077cc034579a0b8473152"
+    },
+    {
+      "path": "deployment/aurora/OHIO_V2_EXECUTION_CHECKLIST.md",
+      "bytes": 14175,
+      "sha256": "92920fc2813109e324bc2ed90725d4c1bc07e7c1fd290b1ab5fb880e53b26202"
+    },
+    {
+      "path": "deployment/aurora/POLICY_CHANGES.diff",
+      "bytes": 18740,
+      "sha256": "78f2fe93ee682a48fa0d3388794a247dcafd6c42aef25b18cbd25a40f29abedf"
+    },
+    {
+      "path": "deployment/aurora/POLICY_REVIEW.md",
+      "bytes": 3538,
+      "sha256": "3913a3bdf77aafb3a2e36d7d7b27a6aa2ce69934977b0e661ddf8e6b98c6d674"
+    },
+    {
+      "path": "deployment/aurora/README.md",
+      "bytes": 17225,
+      "sha256": "a9552db6434eda43917af12e24b62ae3905dc636cff830e3d1b74f96a44fb5c0"
+    },
+    {
+      "path": "deployment/aurora/READY_CHECKLIST.md",
+      "bytes": 2078,
+      "sha256": "f30c74a57c069de5fb4405c112d48e1d4754b99614b9414c7d09b6f0a7bdf697"
+    },
+    {
+      "path": "deployment/aurora/SHORT_COURSE_EXPERIMENT.md",
+      "bytes": 5160,
+      "sha256": "a9bd1577f0cda052f4200b3ef0825203eeb4fb352586325dd5c7cd863466bbe5"
+    },
+    {
+      "path": "deployment/aurora/test_static.py",
+      "bytes": 17969,
+      "sha256": "22c5a5cd2479d93db76b49c598944e6ba4961c9ab964571b912e11d277bca6a2"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/endpoint-add-one-statement.UNRESOLVED.REVIEW.json",
+      "bytes": 380,
+      "sha256": "2e2adcfad86ed74cbbee57322d6d29eccddb05535320e36c1cc2205c68fd7b7c"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/endpoint-during-init.UNRESOLVED.REVIEW.json",
+      "bytes": 1641,
+      "sha256": "3ecec004a22383e6012eeb3fb2b793a0b4c6c71e966c2baf46fe3810f97225de"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/endpoint-full-preserved.UNRESOLVED.REVIEW.json",
+      "bytes": 1213,
+      "sha256": "bb758fd21e2389eee81367c37aa1d9f4e4626b660f0309c17f7a2f86c56c1a09"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/endpoint-init-temporary-add.UNRESOLVED.REVIEW.json",
+      "bytes": 379,
+      "sha256": "9efffb5eabc1079cc6cf12e691a328f8ed20d8f4b2ab0279067031d84c85657a"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/endpoint-original.snapshot.json",
+      "bytes": 784,
+      "sha256": "45feb7afeb06ac40008cc433e2b9b8a1730e473b6dbb0bea255366b68738a204"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/init-temporary-secrets.UNRESOLVED.REVIEW.json",
+      "bytes": 1104,
+      "sha256": "8fb1ff95715b04b7fcbc93460f071683f1d1c97e35f1b1219b5ea455005d5dad"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/initialize-v2.event.json",
+      "bytes": 75,
+      "sha256": "98da5ade1feb5173c3b3102bac384bd94e191d2ece7a3b37f2472af58af75d3b"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/packet-status.json",
+      "bytes": 2134,
+      "sha256": "020afb92ef983882b4715916450d8cd9f3b2ac63a241064a7eec781915f00dd8"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/prepare-caller-access.REVIEW.json",
+      "bytes": 1005,
+      "sha256": "3c53ab01b595ff022585849f1ad6cb7b6646a87a120f30bb432d3e19b24342ec"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/prepare-generated-secret.resource-fragment.REVIEW.json",
+      "bytes": 771,
+      "sha256": "151c22230eaac6e6cc0d15bf7376352edfa46ad39e2ac4e6485a7146271f2778"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/prepare-role-trust.REVIEW.json",
+      "bytes": 206,
+      "sha256": "7d3ec39ee23e4aabeed84681a924ef18fddeef1883f2fab29a6c6aea0b589250"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/prepare-secret-access.UNRESOLVED.REVIEW.json",
+      "bytes": 581,
+      "sha256": "9b781e4616e4d2c8c28ae1a4d88c6b3790b67c6dfe70409179e515af3451db1e"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/prepare-vpc-and-logs.REVIEW.json",
+      "bytes": 1500,
+      "sha256": "de240ce427c32de18f4f00138fea00765b281c0edda8d013aba573c0658bf944"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/README.md",
+      "bytes": 8628,
+      "sha256": "d150a281e0ba994fe4002b22d38ffb75435cebd1e222a5d12ad9fcdc630c227e"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/sha256-manifest.json",
+      "bytes": 1760,
+      "sha256": "d192fb475848421dd2ce2677bb46fd036f1899c498d2ce9d0072334a4caf0ea1"
+    },
+    {
+      "path": "deployment/aurora/v2-admin/verify-v2.event.json",
+      "bytes": 34,
+      "sha256": "23319d8f17cd1beb66a9a4196699d45a67adc12ce7ce7a83ae2345754798d6d6"
+    },
+    {
+      "path": "deployment/AURORA_DEPLOYMENT.md",
+      "bytes": 10366,
+      "sha256": "3c577fc15cac545183b932eae05cb5f3303833153e381eddd43c9dd524837b03"
+    },
+    {
+      "path": "deployment/AURORA_REVIEW_PLAN.md",
+      "bytes": 8696,
+      "sha256": "fdea4d2138c80972badf0e23174507be04eccaea819df3d855f1daf2a5b4357d"
+    },
+    {
+      "path": "deployment/CLIENT_SYNC.md",
+      "bytes": 8633,
+      "sha256": "d9c47aca2701a5556e966799ca0a6a3176d0149da064bcb1fa09846d54c1ec02"
+    },
+    {
+      "path": "deployment/HANDOFF.md",
+      "bytes": 155925,
+      "sha256": "1e8d5d80eacc91f05764a91b6d5d860966d1c5bc3de66e5619d577611be261e5"
+    },
+    {
+      "path": "deployment/iam/AURORA_PREFLIGHT_READONLY.md",
+      "bytes": 3679,
+      "sha256": "e8ed8396d44f3d9a8f5b7f777911bbce6a284f1b27bfc733c697366624aec734"
+    },
+    {
+      "path": "deployment/iam/AURORA_PREFLIGHT_SUPPLEMENT.md",
+      "bytes": 4138,
+      "sha256": "56be0be54f81892431849f9f6e56749eb2de90de62a7ad3330db30a6fc3ec0a2"
+    },
+    {
+      "path": "deployment/iam/lifecycle/administrator-infrastructure.review.json",
+      "bytes": 6589,
+      "sha256": "bcac1b9e9e0c85a9eb0806b4c94ae441a6ca8b792bf0a4b9cfc79fbe87b36c09"
+    },
+    {
+      "path": "deployment/iam/lifecycle/administrator-init-secrets.review.json",
+      "bytes": 3238,
+      "sha256": "e8dd2fff684a4a5c1954b8d2ce27dabafda65faa45d06568ae69f8178c1f9c98"
+    },
+    {
+      "path": "deployment/iam/lifecycle/developer-functions.review.json",
+      "bytes": 5021,
+      "sha256": "46476aeee71591728ffc3ec27a1bfcc4e4b0eb7e713ee83228a99bac10c11ad0"
+    },
+    {
+      "path": "deployment/iam/lifecycle/developer-read.review.json",
+      "bytes": 4072,
+      "sha256": "c419d3525c8e67d0d5e8ad19537a2a854d91bdf4eea62e627ca9df26b48243c7"
+    },
+    {
+      "path": "deployment/iam/lifecycle/LIFECYCLE_REVIEW.md",
+      "bytes": 43376,
+      "sha256": "15ea69df26d83d31978494f7ac7820b97f805f226848eb1813c255e9a6ea00e9"
+    },
+    {
+      "path": "deployment/iam/lifecycle/runtime-init.review.json",
+      "bytes": 1784,
+      "sha256": "e9c17cfabf2bec43b70ce9ac90889ab323bf28b88ffdbebe944b79c09a911be1"
+    },
+    {
+      "path": "deployment/iam/lifecycle/runtime-load.review.json",
+      "bytes": 1693,
+      "sha256": "61ce7875e61202b739d786478ef4493e516789736c5a99f01e0003de1398848e"
+    },
+    {
+      "path": "deployment/iam/lifecycle/runtime-query.review.json",
+      "bytes": 1696,
+      "sha256": "ae227dfa56b6ce1f57aa266030bd1477c225b55e0ecc006f5b75f672eccb6933"
+    },
+    {
+      "path": "deployment/iam/README.md",
+      "bytes": 4331,
+      "sha256": "71a4622c166290c11e6943088844a6b0f50963e0486703632db3c4ceba72e102"
+    },
+    {
+      "path": "deployment/iam/tlq-dev-aurora-preflight-readonly.json",
+      "bytes": 755,
+      "sha256": "948a9fbfc05d5f497b08006601e5104368c19fac9c1e7de3198d889a65f63a98"
+    },
+    {
+      "path": "deployment/iam/tlq-dev-aurora-preflight-supplement-readonly.json",
+      "bytes": 2402,
+      "sha256": "bd48454d4b05927815b47b519162ce3a9ccc2f47061a6354da3899c738199e16"
+    },
+    {
+      "path": "deployment/iam/tlq-dev-local-login.json",
+      "bytes": 320,
+      "sha256": "1b55ed7d0bf75ea7f87f670ddb6244639c0974c7b58d4c5eaabc62691196153e"
+    },
+    {
+      "path": "deployment/iam/tlq-dev-transform-deploy.json",
+      "bytes": 3202,
+      "sha256": "c3db3e66c525786fab054e745d3994448529070a5760f0e066b65140a7d4cd76"
+    },
+    {
+      "path": "deployment/iam/tlq-dev-transform-ohio.review.json",
+      "bytes": 3384,
+      "sha256": "5198b6da1342814288ce85864c2df004a8b0f04a50511b8878503ee1548ca923"
+    },
+    {
+      "path": "deployment/iam/transform-execution-logs-ohio.review.json",
+      "bytes": 343,
+      "sha256": "835d8d988592cc672333f4789784888242786839e711a770bf3def77795ec4e7"
+    },
+    {
+      "path": "deployment/iam/transform-execution-logs.json",
+      "bytes": 329,
+      "sha256": "942fd9e7a38fb21539d39cba58316d9d2ad91969e52d94c6f5e7254662c0b5c1"
+    },
+    {
+      "path": "deployment/iam/transform-execution-trust.json",
+      "bytes": 194,
+      "sha256": "b9cc71a38c80e687ad1946218fb689594cfb66a3deb9437944c40e670a4a8633"
+    },
+    {
+      "path": "deployment/INTERFACE_CONTRACT_DRAFT.md",
+      "bytes": 5724,
+      "sha256": "1c7d9b5b42ab2278f2b3ced32d373269c281bd79ad498999d21bedab4cf46651"
+    },
+    {
+      "path": "deployment/LOAD.md",
+      "bytes": 6293,
+      "sha256": "2be3b830490053ba268352be4857b41d6f6261ad86ec37cbf9b97f3cec25bb67"
+    },
+    {
+      "path": "deployment/LOCAL_PREPARE_VALIDATION.md",
+      "bytes": 6185,
+      "sha256": "faf48cb83113ffc4e922ab170330ce3bba6eb5cb217206952ef4997e4c80430c"
+    },
+    {
+      "path": "deployment/LOCAL_REAL_CHAIN.md",
+      "bytes": 4671,
+      "sha256": "83b992029da3272142e4dd4a7324620d3b8a3bf4cb6c839efc79dc3dbf0ac7ab"
+    },
+    {
+      "path": "deployment/mysql-local/00-preflight.sql",
+      "bytes": 554,
+      "sha256": "9c975ef1c5ec510fcfcc20f9bae61e95ae62d0f78bb71929d2c8b4296c3154dc"
+    },
+    {
+      "path": "deployment/mysql-local/01-schema.sql",
+      "bytes": 4983,
+      "sha256": "7eda07ff2d8b635b99e547be5f47d93a267a59c9df718f49fe41e5244deef73d"
+    },
+    {
+      "path": "deployment/mysql-local/02-bootstrap-user.sql",
+      "bytes": 410,
+      "sha256": "e0ad823de63c2f546e8b998abf797b2e94437a0202bf0c8dcf214fc2a976d2a2"
+    },
+    {
+      "path": "deployment/mysql-local/03-grants.sql",
+      "bytes": 364,
+      "sha256": "93a47bde770c7521bacbfbf7721d0348babd83c296aa03db626410fe96306e6c"
+    },
+    {
+      "path": "deployment/mysql-local/README.md",
+      "bytes": 10000,
+      "sha256": "d47bd14ffb35d6859ca94edb4a33d2b64a002345d22cad20d1bffdbc87026b6c"
+    },
+    {
+      "path": "deployment/PAUSED_READONLY_DIAGNOSIS.md",
+      "bytes": 14586,
+      "sha256": "87da5ed97a16b0c8620ebda3228760760d05771cca1099585b510b510342d09c"
+    },
+    {
+      "path": "deployment/PROGRESS.md",
+      "bytes": 143098,
+      "sha256": "c969cb84d522e1242257643c0a781b6ec9095d973a9932f438eb1b718d276dfc"
+    },
+    {
+      "path": "deployment/QUERY.md",
+      "bytes": 8283,
+      "sha256": "905fdab08fd9c3fb53777fc78ece69d4273ec19ddfa2304fe484284d7e10b93f"
+    },
+    {
+      "path": "deployment/QUERY_PLAN.md",
+      "bytes": 9119,
+      "sha256": "f4f6b540080d467a2cca6756b2892f7f807b1c5d03b15efbe4a9e1475a474696"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/00-create-database.REVIEW.sql",
+      "bytes": 271,
+      "sha256": "a0d7f6b25676aff73ced06563fbf8e07e294e14b795f2f35286a71c887d96071"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/01-inspect-session.READ_ONLY.sql",
+      "bytes": 2908,
+      "sha256": "2e150fc039472cf5ad7dfa3ec6a9d77d7dbc19facf8c33ba0a710911d6704cda"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/02-grants.REVIEW.sql",
+      "bytes": 1024,
+      "sha256": "245760af61658d219375bc868b3b857f34250bdfd8e366155b47c84d4cb510ff"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/concurrency.REVIEW.json",
+      "bytes": 93,
+      "sha256": "e6299cacd48af67ee58c36ea720b598fdaca91b78f4b20ba537f33706d65547c"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/creation-receipt.PENDING.json",
+      "bytes": 384,
+      "sha256": "236572339dd69d13b2ff6b14be6e26469bdf1d8b9d8a14dc5b23b3999ab8e835"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/endpoint-temporary-additions.REVIEW.json",
+      "bytes": 2253,
+      "sha256": "211497fb16b277b3f157eff8c1e5a6ec8bacb3fd155c91b31e97d9f196483e91"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/endpoint-with-temporary.REVIEW.json",
+      "bytes": 3579,
+      "sha256": "1209dd6326de7f8f367f621255b8913a5710c04f0d2b4d3bcdb934a74fae13cd"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/function-config.REVIEW.json",
+      "bytes": 1033,
+      "sha256": "a73e2a7cb7b4eb8fc678d3393cab1d1fc39eae60549dda96c0751cbda24ad1f3"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/helper-execution-refresh.request.REVIEW.json",
+      "bytes": 238,
+      "sha256": "6b2fc835ba60280839739312de358316041674fffbfc43503b56f8c4bd4c87e5"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/helper-execution-refresh.REVIEW.json",
+      "bytes": 2783,
+      "sha256": "3c589db4fbbc91681efd3b2e20bddecf7df81321be03ab8922fa1e619fa1a74c"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/initialize.REVIEW.event.json",
+      "bytes": 254,
+      "sha256": "15a7228146af571c9d7011a2ef110cec4024323e297d0aa5b89a5379601e0017"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/inspect.event.json",
+      "bytes": 32,
+      "sha256": "ca412bca8b77269cd432b7e5268bb117a606065b8b16179029f2617400dfd898"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/log-group.REVIEW.json",
+      "bytes": 322,
+      "sha256": "951ddd12858c3a662670343eae01b94fab4ad9ef64b07102b8dc43ce4bd7bf4f"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/recover.REVIEW.event.json",
+      "bytes": 519,
+      "sha256": "18e172867fd53adb50ca15e8dcb54ba1d53f98515ec55687a3ba4cad59278d71"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/recovery-inspect.REVIEW.event.json",
+      "bytes": 371,
+      "sha256": "760e36aa6713c064f187f2c3f67e3925d44840b0b679d05c05a7420286abf4c0"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/role-create.REVIEW.json",
+      "bytes": 654,
+      "sha256": "4b09816a90ca49119ec6f2437b9d4578599d4df934b213426160b1e3a4c396b1"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-bindings.REVIEW.json",
+      "bytes": 1218,
+      "sha256": "90eeea1107ad5d61463e7159b81ff365e02a69d0e1a0751ecdce8781dc73478b"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-existing.REVIEW.json",
+      "bytes": 4218,
+      "sha256": "9a90bad5f59f36a75ee6e463725fa0c676dbb06e2e5f4d7805918a9a3375bb6c"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-query-metadata.REVIEW.json",
+      "bytes": 4316,
+      "sha256": "e90f28f38047d3191af4fb4b9ff7d256140159f9cdd26406463c4fde98138159"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-three.TEMPLATE.json",
+      "bytes": 3827,
+      "sha256": "236079e195edde6b00af6f1e2cd78bad8f4d8d3fdd7fa07c70e51773cbd72ab1"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-policy-recovery.REVIEW.json",
+      "bytes": 4371,
+      "sha256": "6697bb490c2f54c8d84e5b2da4457e0767e16a2a68df1a359c2a2e7d5087e98b"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/runtime-policy.REVIEW.json",
+      "bytes": 4382,
+      "sha256": "7c53c9975ff50d6132d41b0582b96b09c83b7c5e81179636f9587597e1df9dc7"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/secret-recovery.REVIEW.md",
+      "bytes": 46511,
+      "sha256": "1dce81d5801712303dd1b456e1f644400d102eb8cce07737210c419291dfd206"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/sql-privilege-coverage.json",
+      "bytes": 9586,
+      "sha256": "fd59c81fc34d98016008774c1609292a713792ff1c2d4dacc4919ab12e759274"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/stage-query.REVIEW.event.json",
+      "bytes": 625,
+      "sha256": "879a323cb7255f213fcd99c23fb1df52c292a839411b7534c18284c55d69bb4f"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/trust-policy.REVIEW.json",
+      "bytes": 206,
+      "sha256": "7d3ec39ee23e4aabeed84681a924ef18fddeef1883f2fab29a6c6aea0b589250"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/admin-helper/verify.event.json",
+      "bytes": 31,
+      "sha256": "4025a350dd53a5f625e534c2bdad4136f65daf6bfaa3cd26409dd9f8cd714c84"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/CREATION_CHECKLIST.md",
+      "bytes": 19507,
+      "sha256": "e105c1306fb134be13c03c206cd0d02ec8e6e6840689b28acea03dfe24bc7f60"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/GP3_STORAGE_REVIEW.md",
+      "bytes": 6789,
+      "sha256": "cbb2ac3007f0bc918dba0ad74516691d04fe7207a41e03b7d7a0d3412cac9a27"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/IMPLEMENTATION.md",
+      "bytes": 92882,
+      "sha256": "5c8b09dde5f8bd6e5221d1dd80d0c6cf4c4b06a42b8f5f459c6202cc803ade0b"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/joe-payments_raw-20261126.REFERENCE.sql",
+      "bytes": 3841,
+      "sha256": "49be738d51fc4c1a136c5561a659764a570008475557eb084f71f68aa6409325"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/joe-payments_raw-comparison.json",
+      "bytes": 34469,
+      "sha256": "71cc6892c3432502c77dd8e84b649b4dbe094d0802a42ba491d38d70a3e52875"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/JOE_DDL_COMPARISON.md",
+      "bytes": 12561,
+      "sha256": "3d5c0a7fe1c6067297d8e62ac515a32c493bed6eb33266e665c45e4aa9bbdcee"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/lambda-config.review.json",
+      "bytes": 3126,
+      "sha256": "c6bc23cdecc7372f5cf04cc68871d8dffe434b670811c5acca8958adce3ae771"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/lambda-operator-policy.REVIEW.json",
+      "bytes": 1923,
+      "sha256": "2067ef51963d545a6216b4dbd9862a910322eae805c12fb8679f06de73807842"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/lambda-rds-permission-delta.REVIEW.json",
+      "bytes": 1876,
+      "sha256": "f978e632afb913b621d802144cb70f88181ab8cc130257e94eb2b67874b35398"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/lambda-rds-permission-option-A.REVIEW.json",
+      "bytes": 1322,
+      "sha256": "760f213a61f4d423a26d3369e27c04aabe97f6de745349cef41f21dc71881fc2"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/lambda-rds-permission-option-B.REVIEW.json",
+      "bytes": 1876,
+      "sha256": "f978e632afb913b621d802144cb70f88181ab8cc130257e94eb2b67874b35398"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/LAMBDA_PERMISSION_REVIEW.md",
+      "bytes": 9974,
+      "sha256": "8ca6a83f746b141e18076283605ac4cc00c4096499ad6c237cf4db2260713c69"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/local-aws-profile-diagnosis.json",
+      "bytes": 655,
+      "sha256": "8d3b47d94bd89fd23b62ab7c1d422f3ca3ab22bb0d58edc85988ed1a29bd0d79"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/LOCAL_AWS_PROFILE_DIAGNOSIS.md",
+      "bytes": 2144,
+      "sha256": "b668696266429bf0d530222da45be42dc2e2a9130b34f1e4cce6ed9ebac75acb"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/NETWORK_SELECTION_REVIEW.md",
+      "bytes": 4576,
+      "sha256": "a180947cf90e2e4eb6392441f256cd1c34be48059dce3f87782971334b144086"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/parameter-classification.review.json",
+      "bytes": 3124,
+      "sha256": "ede1161f906dfe4a9eedc9711ce5b7b57682e905d4e8d4f9412e03e78ac80825"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/payment_aggregates.canonical.sql",
+      "bytes": 5263,
+      "sha256": "e1305eda0019983cc2e67d7d7bd77ab3424138554756c9e4b7fada0c795f5fce"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/prepared-artifacts.json",
+      "bytes": 400,
+      "sha256": "b69a35d12e9f949735fa6d56f3cb27c6061133001b796e2bdf30097f2cf35d01"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/rds-settings.template.json",
+      "bytes": 585,
+      "sha256": "a7648e433efc759262d14a0cbd034f337d86830a7558c8896afa07785b5d1795"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/rds-target.template.json",
+      "bytes": 1132,
+      "sha256": "0a8393c2ee3ceede1f2b38c1ecb02669d1c8a3fcdd5ac923fd882ea7d5e83527"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/README.md",
+      "bytes": 21246,
+      "sha256": "f12115c8f718efe8273199d9087d8e57e6a62fc97b5d6f5e93f34852d47903be"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/tables.REVIEW.sql",
+      "bytes": 3867,
+      "sha256": "47c7ad6b30d22a6bf355283d42a8bdab2045aa5b2565ca878b137a4931f035f1"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/target.review.json",
+      "bytes": 6463,
+      "sha256": "ebe7b572b7ad96694acc3b06ab5f95d92ffde08fc1f3f12675201dbe3419303c"
+    },
+    {
+      "path": "deployment/rds-mysql-alignment/validation-plan.review.json",
+      "bytes": 2131,
+      "sha256": "ac537ba2b5f2124e643b61504839911df949851c5c979fd3f725438683e1b70d"
+    },
+    {
+      "path": "deployment/ROUND_PIPELINE.md",
+      "bytes": 21742,
+      "sha256": "59c703069ab1e0535330d99d0f6f9c6f8dad817f380867ae975906bc545d8b32"
+    },
+    {
+      "path": "deployment/SECRETS_CONFIGURATION.md",
+      "bytes": 4166,
+      "sha256": "1c176c61168c483a161aac8c039cc1f824cc8f0298bb1f95460d5ab1fb2bdd92"
+    },
+    {
+      "path": "deployment/SHARED_QUERY_CONTRACT.md",
+      "bytes": 15757,
+      "sha256": "c277b0d010d40392c125a668977a15570a0fab03d46b01add7966a34ae087a95"
+    },
+    {
+      "path": "deployment/SHARED_QUERY_CONTRACT_EN.md",
+      "bytes": 14905,
+      "sha256": "162bf485e9c19da7d195c5a8e70d6c3fc306bb6da397e652e1c225bf9e194ed8"
+    },
+    {
+      "path": "deployment/TIMING.md",
+      "bytes": 30835,
+      "sha256": "f58c1414133f5bc413b8a50528c42cb03e1d3c800b90ed2ea13aad5e0d3c99a6"
+    },
+    {
+      "path": "deployment/TIMING_DEPLOYMENT.md",
+      "bytes": 22907,
+      "sha256": "08c59924c40b7b7ba016f1c2ece47560ebe2bce0afa18db448f79abe1a90f78d"
+    },
+    {
+      "path": "deployment/TRANSFORM.md",
+      "bytes": 1843,
+      "sha256": "8f0ee127d163e34eb7ea87bf563e3928dd80842b677d7f6c7d45b7d5e0b9dad9"
+    },
+    {
+      "path": "evidence/APPLICATION_PACKAGE_PROVENANCE.json",
+      "bytes": 5183,
+      "sha256": "adef1b493d1eb5ef51361258bc7f4d72765f87818ecfbf8e29480528846e2c0e"
+    },
+    {
+      "path": "evidence/GITHUB_DIFFERENCES.txt",
+      "bytes": 12504,
+      "sha256": "c9c4e6aab1d4da66be1afcfb7583e75168dd9e06cca4b9fce1422ff0729d4d1d"
+    },
+    {
+      "path": "evidence/MEMORY_100K_REPORT.md",
+      "bytes": 7161,
+      "sha256": "4e1ed698fc47552b5398b2ddd5499250260f6634a5efcd03e5f8dea6c705222f"
+    },
+    {
+      "path": "evidence/SOURCE_VERSION_CHECK.json",
+      "bytes": 10503,
+      "sha256": "d4d8e78785112040d71d793b07d058424275369acc02b989dcfb56caf6a0e511"
+    },
+    {
+      "path": "LANGUAGE_SCAN.json",
+      "bytes": 1227,
+      "sha256": "c8602553872e302108e9bf48dc1fa8eb56345943a9f70ebc21cb2bfc6e4adafa"
+    },
+    {
+      "path": "pom.xml",
+      "bytes": 2859,
+      "sha256": "d3be4790e47729156184d54cae7f508065bdaa63e50e6f016a7cc456b69a788c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6679,
+      "sha256": "083f8df99f70058934ae6ef6d92eaed2267e1fa7d641ed4fff3e9856275a2e0b"
+    },
+    {
+      "path": "report/EXPERIMENT_NOTES.md",
+      "bytes": 17278,
+      "sha256": "19e0cb0f76432eefa0ec6e7f99538b58def013fd6e14098b48d321e9c1d291ce"
+    },
+    {
+      "path": "report/EXPERIMENTAL_METHOD.md",
+      "bytes": 9985,
+      "sha256": "ecbc0833226eec2f85f78f475f8aa92d2f65bb4dd2e2a21bf2b9ad786a081252"
+    },
+    {
+      "path": "report/PRELIMINARY_RESULTS.md",
+      "bytes": 11715,
+      "sha256": "b10ead5dc1e5d7532a1ad4467d4fbb54f93a4fd5f335003c11279a02f3be8741"
+    },
+    {
+      "path": "scripts/apply_helper_tag_repair.py",
+      "bytes": 2860,
+      "sha256": "5bce57db3c27039ee89a99389000f2b6ba42b6950b7c33f07732e7b82f699dbc"
+    },
+    {
+      "path": "scripts/audit_helper_effective_permissions.py",
+      "bytes": 4584,
+      "sha256": "0f01fb977d523e04de7c0c25376f1e2acc84e661e06962e30f5a92892c17dcad"
+    },
+    {
+      "path": "scripts/audit_query_request_chain.py",
+      "bytes": 6557,
+      "sha256": "8080c125ba6a8a10e177f8139df5cdb475544c70db71101c1ea338fefa446430"
+    },
+    {
+      "path": "scripts/check-ohio-local-reference.ps1",
+      "bytes": 4862,
+      "sha256": "5715056fae483141248069da5699221b8840d457dd9e2e0cf1fbd6e9e5d502c5"
+    },
+    {
+      "path": "scripts/collect_completed_rds_release.py",
+      "bytes": 5321,
+      "sha256": "e1eff953dc594123111b48c2ef9dacbb1869a111c5cae674067f17b0d119b13c"
+    },
+    {
+      "path": "scripts/collect_query_denial_history.py",
+      "bytes": 875,
+      "sha256": "6dba5d0c79d01e3cb55f4c435920e28875191feda726d92e06a842388798ba8c"
+    },
+    {
+      "path": "scripts/collect_rds_admin_readiness.py",
+      "bytes": 10121,
+      "sha256": "fc624134b613b8fc514e8af32cf2769e4c7737e48e79f83c8b3145169535b5db"
+    },
+    {
+      "path": "scripts/complete_helper_policy_audit.py",
+      "bytes": 958,
+      "sha256": "b2d7c0da31ac0559383b2291d2cede43c071a65904b2c5bff4902a20cdd05233"
+    },
+    {
+      "path": "scripts/complete_query_chain_evidence.py",
+      "bytes": 4543,
+      "sha256": "31783189df7055d09d1c3fabed471a405f28c15a98317286f5a86b6b5b5ae03f"
+    },
+    {
+      "path": "scripts/continue_exact_metadata_recovery.py",
+      "bytes": 4559,
+      "sha256": "e262c4d0873ca4d5a243438a1e76e4762207e31b66a0d1d7e1162f14faabd3e7"
+    },
+    {
+      "path": "scripts/diagnose_exact_metadata_scope.py",
+      "bytes": 1670,
+      "sha256": "6e95274c35fc6f7082a4898b1d5e013ab9404ec75b673da43f1c7f2e557d34f9"
+    },
+    {
+      "path": "scripts/diagnose_secret_readback.py",
+      "bytes": 5674,
+      "sha256": "562aa0f0221e82fa048d70d48ad012d9c75f890eefdd82f788d6337acf325068"
+    },
+    {
+      "path": "scripts/diagnostics/NoNetworkSecretRequest.java",
+      "bytes": 4991,
+      "sha256": "abb3a7c6e26af96a86184dbb9cdccdee89e0a692fef1ce248acd4c0e183a9fe2"
+    },
+    {
+      "path": "scripts/execute_exact_rds_recovery.py",
+      "bytes": 12895,
+      "sha256": "4d66f518d5e6aa2398cffc51ea01be21feac42bf6c3b0ef2d8cbac9839f4d004"
+    },
+    {
+      "path": "scripts/execute_rds_100k.py",
+      "bytes": 7068,
+      "sha256": "8f7f80c3326487291da1cb39b757f99723eeb8eb6f5c30b8f445a1e6951cf034"
+    },
+    {
+      "path": "scripts/execute_rds_followups.py",
+      "bytes": 6703,
+      "sha256": "07e345e6d1f5eeb81125a0696978f0e8025bdad837d2fbd2de20bddd2b4604e8"
+    },
+    {
+      "path": "scripts/execute_rds_memory_100k.py",
+      "bytes": 9316,
+      "sha256": "bbbd44a626e2fdb7fc570955d2177c0a719f9cb04c26c80dd0bbd065c33586e6"
+    },
+    {
+      "path": "scripts/execute_rds_recovery.py",
+      "bytes": 10586,
+      "sha256": "00ae38f4b1e84dd880b9d75c16b5a2617889bf9f081d917f3716eb93235d406f"
+    },
+    {
+      "path": "scripts/execute_rds_release.py",
+      "bytes": 40571,
+      "sha256": "1fd60fd94681a9e687fdf254d7472de357754d93d9ae6388cb7be56a9945fd59"
+    },
+    {
+      "path": "scripts/execute_refreshed_three_secret_recovery.py",
+      "bytes": 10503,
+      "sha256": "1e4365e68b3f38ea67146507d46f158f6a70c75ad8f1736584f45c27e4a15435"
+    },
+    {
+      "path": "scripts/export_timing_comparison.py",
+      "bytes": 5250,
+      "sha256": "d15154a503f76cffd4f5c4e3f8a1e31bcd509f5b8c7bcb3c7a79343625ae5e7b"
+    },
+    {
+      "path": "scripts/finalize_completed_rds_release.py",
+      "bytes": 16609,
+      "sha256": "013d801b196c138dba6cec23aeb35e2f8e78b829e148b642c86154593ca55a10"
+    },
+    {
+      "path": "scripts/finalize_secret_diagnostic.py",
+      "bytes": 2920,
+      "sha256": "5d702a804b8fc9593141787b96ac5239c9d30fb20a4a1058763cf572b3e5142d"
+    },
+    {
+      "path": "scripts/login_expiry_metadata.py",
+      "bytes": 5158,
+      "sha256": "06fc30c1ca8ca338dd409e4acc05de11b5e9ca2c67b1dd1c0268311c584eea1b"
+    },
+    {
+      "path": "scripts/package-lambda.ps1",
+      "bytes": 1178,
+      "sha256": "86cc5ceeef787f421aa8fc5afdcaf501b559b015483cb20ede3284c48b2d9b92"
+    },
+    {
+      "path": "scripts/package_exact_recovery.py",
+      "bytes": 3487,
+      "sha256": "a2d7fb66598d47039231db182d4fb93b92ed52e3b32ae5ead9e08d6003be774f"
+    },
+    {
+      "path": "scripts/package_helper_recovery.py",
+      "bytes": 3434,
+      "sha256": "b2ab095df980a7b9a1f4ca7ebba1cbf6792cb22303289ce3fdd2f5086b11d2b9"
+    },
+    {
+      "path": "scripts/prepare_exact_secret_policy.py",
+      "bytes": 4818,
+      "sha256": "61f539e586b06ba7417338d8286119eb30d0378d696eacf3b6f6a456602ba756"
+    },
+    {
+      "path": "scripts/prepare_query_metadata_repair.py",
+      "bytes": 1221,
+      "sha256": "a752f249829ba84ef75dffd81110d7c079d26f1aba09ea4287f0ba9c148ecf87"
+    },
+    {
+      "path": "scripts/rds_100k_progress.py",
+      "bytes": 843,
+      "sha256": "67a2dcb3952bb391270a24993637aeead7dc5bf56558435b7877a7f89b940717"
+    },
+    {
+      "path": "scripts/rds_admin_cleanup_plan.py",
+      "bytes": 4708,
+      "sha256": "0bd4fa0cf883dfdf712a4d3d079357c95a6e57b81ba46bea2739218fe2e35708"
+    },
+    {
+      "path": "scripts/rds_profile.py",
+      "bytes": 7367,
+      "sha256": "922b35513e7a893d76220e8b9f7b48841fce59c40a634fbec24fc06c9cbb30e2"
+    },
+    {
+      "path": "scripts/reconcile_exact_query_read_stop.py",
+      "bytes": 3149,
+      "sha256": "d4284bc71c08571f158b7db06cfc811bbf0982920e47b9bbb08fc5915cf0c55d"
+    },
+    {
+      "path": "scripts/reconcile_exact_stage_stop.py",
+      "bytes": 3313,
+      "sha256": "6c8a7fc4579a07d5bfb8c7c1aad43f4cd9de54bd66b426589ef3137aeeebc74a"
+    },
+    {
+      "path": "scripts/reconcile_recovery_stop.py",
+      "bytes": 2731,
+      "sha256": "e3ae9f10389835a10e7f70b8dade860df6ed77e1bc44d445e69593a2b420d4f5"
+    },
+    {
+      "path": "scripts/record_exact_metadata_stop.py",
+      "bytes": 7067,
+      "sha256": "873f71f08af4d3c9e0ae13619f509c8456c0ae6eddc5510497bac782ca861a63"
+    },
+    {
+      "path": "scripts/record_exact_recovery_preparation.py",
+      "bytes": 7925,
+      "sha256": "46126e2a3bfa602d3ca9494814d617c293590482e63520f68543e3e6af9d8627"
+    },
+    {
+      "path": "scripts/record_query_chain_checkpoint.py",
+      "bytes": 4053,
+      "sha256": "512a6088272a329126200ccdc458aeb189ecedb3e311fc7e3a630bdaaa969e0f"
+    },
+    {
+      "path": "scripts/record_query_exact_read_stop.py",
+      "bytes": 8860,
+      "sha256": "d76e0b8f38b94c5b7e2d884da9c20dd3adc7977bbfc12dd2eec29d9d9e672091"
+    },
+    {
+      "path": "scripts/record_recovery_checkpoint.py",
+      "bytes": 4577,
+      "sha256": "1449f6fc7b28d7a36b97f874ac000679f9396a45a582fff97e06978161ac75b1"
+    },
+    {
+      "path": "scripts/record_recovery_stop.py",
+      "bytes": 7383,
+      "sha256": "5be948f0be2289936de670e0eb07aebe6819c0f9ff8c665629c607b0ab2123b4"
+    },
+    {
+      "path": "scripts/report_query_request_chain.py",
+      "bytes": 13321,
+      "sha256": "7bd096502378e6fce3ebfdc65d0c265339686af832c2cbff3102e1c5a8bc81ab"
+    },
+    {
+      "path": "scripts/report_rds_100k.py",
+      "bytes": 11585,
+      "sha256": "f3ac101270aa85cbd2bec3ba1b0b739588b4e45dc86eee181597a3c3211cbd2e"
+    },
+    {
+      "path": "scripts/report_rds_followups.py",
+      "bytes": 7948,
+      "sha256": "5e4748517cd6a47a5259e5009974350b7c79ce2c8ca1bb3a8d6e948472be1ca9"
+    },
+    {
+      "path": "scripts/report_rds_memory_100k.py",
+      "bytes": 13012,
+      "sha256": "adacb20d51eada5cf74aa61214f1d5e8aa7e636b5579679c07337acfc50118dc"
+    },
+    {
+      "path": "scripts/simulate_secret_readback.py",
+      "bytes": 1895,
+      "sha256": "8725205f9c125c086f994029a2556656dc77e3ff74b7413133a3b6f1f4f4440a"
+    },
+    {
+      "path": "scripts/test-submission.py",
+      "bytes": 1247,
+      "sha256": "f120a85bf2ae2d24c34f1793b5d72cdd4539bba079dbe7ccf87f7530bbe4f1bc"
+    },
+    {
+      "path": "scripts/tests/test_cloud_round_upgrade.py",
+      "bytes": 12388,
+      "sha256": "cb8137eba65fb8ee8b50a457e7bf5906d9b43c5f24a1c91e4e255ef33a2034b6"
+    },
+    {
+      "path": "scripts/tests/test_exact_secret_policy.py",
+      "bytes": 2913,
+      "sha256": "ca15a585db7dbfe7c70dff37af4a34b78a7d353400d10e648c9711822d69a345"
+    },
+    {
+      "path": "scripts/tests/test_export_timing_comparison.py",
+      "bytes": 2135,
+      "sha256": "f703927404e70e10534bc05e719ab5f4760c3d6c8a12c9e40932760d79630e92"
+    },
+    {
+      "path": "scripts/tests/test_local_http_prepare.py",
+      "bytes": 3511,
+      "sha256": "feeedc510676c181b73363330e7a8cb29b9a21567eb31662b9c2e4cd5bd1fc12"
+    },
+    {
+      "path": "scripts/tests/test_login_expiry_metadata.py",
+      "bytes": 1636,
+      "sha256": "85d9aaade1ef762dce5f383af84bb5dca830c58fabb4a95dcce3e25d3283b254"
+    },
+    {
+      "path": "scripts/tests/test_query_metadata_repair.py",
+      "bytes": 1056,
+      "sha256": "7c50f99c43beeb07b87617db835aafbb423dffc51fad4d4b819702ebaae110fe"
+    },
+    {
+      "path": "scripts/tests/test_rds_admin_cleanup_plan.py",
+      "bytes": 3264,
+      "sha256": "fa4fc9b23f58c3bef34dd5e9b09a3a5aaa61444f0408ecc54411ec73f196ee07"
+    },
+    {
+      "path": "scripts/tests/test_rds_profile.py",
+      "bytes": 13278,
+      "sha256": "78ac5a8450dadb58fdcc71f2d8a06573c06113520f1d294d079a59722f96755b"
+    },
+    {
+      "path": "scripts/tests/test_recovery_receipt.py",
+      "bytes": 2619,
+      "sha256": "fb8e5bcc682bb2d594818dc6ad7a180f45d280793ede10ca7246073a03bedf0e"
+    },
+    {
+      "path": "scripts/tests/test_tlq_client.py",
+      "bytes": 17124,
+      "sha256": "f26a37d98ae8e3dcac0cf551a20c7ac3abd24c8b517dd15e5cabc0d4a64553d9"
+    },
+    {
+      "path": "scripts/tests/test_tlq_round.py",
+      "bytes": 10184,
+      "sha256": "40aba2bcd6be46871b3af6b24993d0524873bf27a16003221c6aac7f4b4d2cfc"
+    },
+    {
+      "path": "scripts/tests/test_verify_timing_100k.py",
+      "bytes": 5886,
+      "sha256": "85447dddaa02bc04607e6d8783730f603add60978ae2f631ea809352a0c981b9"
+    },
+    {
+      "path": "scripts/tests/test_verify_timing_10k.py",
+      "bytes": 5408,
+      "sha256": "41bc3f880a64a35eebdb6923fd97dbf98fde768d9b0f88e7659efa48ad364270"
+    },
+    {
+      "path": "scripts/tests/test_verify_timing_1k.py",
+      "bytes": 5302,
+      "sha256": "901b255c0416775aab71897d46ab460fae8615ccbfbe012854e4e556a6bf2395"
+    },
+    {
+      "path": "scripts/tlq-round.sh",
+      "bytes": 1577,
+      "sha256": "999adccdc2bbc400c62f9dd6172b217273ccbfb229a416f5f41f535e51f317ce"
+    },
+    {
+      "path": "scripts/tlq-sync.sh",
+      "bytes": 6550,
+      "sha256": "bac0701d89f61cd532f3ddf54c56a55f8b35bbddd3516c29f0c2a724be5d7c7b"
+    },
+    {
+      "path": "scripts/tlq_client.py",
+      "bytes": 40825,
+      "sha256": "91680ec1eb5ab8a8030c072b761e5613555de5f5e9dd3f86d9f616377364f6ae"
+    },
+    {
+      "path": "scripts/validate-ohio-100k.ps1",
+      "bytes": 3742,
+      "sha256": "cab9190a7f174e62bbb5a78bef95e28cdd0e6369571abe1f4dc968f683e93a8d"
+    },
+    {
+      "path": "scripts/validate-round-local.ps1",
+      "bytes": 3908,
+      "sha256": "b8988961f25714110bfef6d40b607a04bf2ad55c30ddb229ff1ebd5d87eceeaf"
+    },
+    {
+      "path": "scripts/validate_exact_secret_policy.py",
+      "bytes": 2388,
+      "sha256": "4628067c0a14ee1e60284307f0c72db3433b6de43061aa750631cf234ee481d3"
+    },
+    {
+      "path": "scripts/verify_timing_100k.py",
+      "bytes": 11874,
+      "sha256": "610859d9f6559a2d74250e5cf4e2a4a40165b43b0d5dc7b30ae82d5783309e30"
+    },
+    {
+      "path": "scripts/verify_timing_10k.py",
+      "bytes": 11250,
+      "sha256": "4cb4a7b6f393c0f0a0cb6d695402d1dcdb3db1b19979d7fdd5720f52890e4db4"
+    },
+    {
+      "path": "scripts/verify_timing_1k.py",
+      "bytes": 11237,
+      "sha256": "b03069f17689f841aa6e721e17764ca555ca3844a73c17dbd25f385923468cd0"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/AuroraInitHandler.java",
+      "bytes": 7751,
+      "sha256": "e46b81dccc4286a7d8baddd3cf5d9e045380ad7a4c98723bda54eaad9faeec80"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/AuroraV2InitHandler.java",
+      "bytes": 11946,
+      "sha256": "76b33ba680b98666d2860e852be7f57e88b9c5495c93acc744918ebebd47bb4c"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/BatchMain.java",
+      "bytes": 898,
+      "sha256": "b351e890b7390c41cd0bb05b04343312cad654cdcdc057d1dbba9dd8aa8bd107"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/CsvBatcher.java",
+      "bytes": 4192,
+      "sha256": "0746a467c0b77cfe92e305f2b8c2d3c202d050d2333c41c04dfbe109db46b9c2"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/CsvTransformer.java",
+      "bytes": 2039,
+      "sha256": "3082389b5b875e89b60f4ab81001c95700ca31b414b24ea8a0cdd52f912be34e"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/DatabaseCredentials.java",
+      "bytes": 424,
+      "sha256": "f31baa3f973bcec8901d5a2611d3c295ddcd265d89e30474a0ebe8e094159fb9"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/HandlerTiming.java",
+      "bytes": 4367,
+      "sha256": "80a1f7e573ef6d19722f70949afd1dddb25dc1152883fb3b5c31560f9b5ff1ae"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/JdbcLoadService.java",
+      "bytes": 6375,
+      "sha256": "05f1836fbe517943549cfb293e7418434663455ae482824f48893ce96b956908"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/JdbcQueryService.java",
+      "bytes": 5645,
+      "sha256": "8b2b67f9bb325a638b1f7ef711b748628e5c39b79764ebda2328b937580270fb"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/LoadPayload.java",
+      "bytes": 1984,
+      "sha256": "28671ba42a45152e5cd85e6c27d73eb33d3b350b6c19d9543ed09fcb5b7ee5bd"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/LoadUrlHandler.java",
+      "bytes": 8283,
+      "sha256": "644689163e1f74694a53f59edab2f27e63eed0c763e30d6ee81bec05ebd5b87e"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/LocalRoundPrepareMain.java",
+      "bytes": 4371,
+      "sha256": "b152f35b677cd05019228f0837aabe36593cd6fece25467539bd8281e8ca804c"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/Main.java",
+      "bytes": 1166,
+      "sha256": "571ab19f4a83ea5e4f3e014517386ccd3e3671f05ffc0a65d1752faafedd7a9e"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/MysqlConnectionFactory.java",
+      "bytes": 11979,
+      "sha256": "36a399e0c608eee73219a6d16b264ed3c02077e595daea1856cac5cd6bbea682"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/PaymentSchema.java",
+      "bytes": 6895,
+      "sha256": "baefc2575c9630106311ffc099512a2638a90b8445e1eb57f18167eac360e40e"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/QueryRequest.java",
+      "bytes": 4001,
+      "sha256": "4dc5e8d2edfb997d86e150253b6d9b7eec1de4df6c9664a66b69e51b635be2b9"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/QueryRules.java",
+      "bytes": 2339,
+      "sha256": "efdd98e84a4abce0f1127fb0df53683bcc276cae67c7a4e9cd7defc5caec1752"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/QueryUrlHandler.java",
+      "bytes": 7643,
+      "sha256": "8c4738867633fe221f733f5a58299b6a307a353ec4cd2ec47a02125c03d4e3bf"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/RdsAdminOnceHandler.java",
+      "bytes": 47165,
+      "sha256": "d0f36471719b43694f3c5cf2d838dd61fa9e572419e626bb78ea0e939eeddc37"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/RoundDatabase.java",
+      "bytes": 3658,
+      "sha256": "b3b59c57a32262a8e469cc74f83992695be2b692600fdd768684cf64107a96f0"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/RoundPrepareUrlHandler.java",
+      "bytes": 6552,
+      "sha256": "116e22e27d34b1629ac698a900f3f5097c98665ff6549cdb32c23f858090c5f3"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/RoundQueryService.java",
+      "bytes": 2103,
+      "sha256": "2218e37826f5b027f90592ac81d528a61e1fef42fa01c22d3d22e22c5d50ed5a"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/RoundTarget.java",
+      "bytes": 2481,
+      "sha256": "3ad363765a07e65a19584eb0e61916f58b4ae36ca6af3875bee6c9f454b6d624"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/SecretCredentials.java",
+      "bytes": 3455,
+      "sha256": "c406f9843766e9e2af5457645a54eece17b580467fe886fa025d247855f90b83"
+    },
+    {
+      "path": "src/main/java/edu/uw/tcss562/tlq/TransformUrlHandler.java",
+      "bytes": 7466,
+      "sha256": "e20aba3639078f4030ba528ac9897bb0ea3efc61120e3272b8084cde09b61a71"
+    },
+    {
+      "path": "src/main/resources/aurora/payment_aggregates.sql",
+      "bytes": 5263,
+      "sha256": "e1305eda0019983cc2e67d7d7bd77ab3424138554756c9e4b7fada0c795f5fce"
+    },
+    {
+      "path": "src/main/resources/aurora/schema.sql",
+      "bytes": 4486,
+      "sha256": "c9b49c47ae861e8f39c623bd38e97a7e8b45d8715c24b0bf9035ce69ec57d992"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/AuroraInitHandlerTest.java",
+      "bytes": 8740,
+      "sha256": "e585dc4db7ab6d508cb1fe15650e6029d6b6c3c6e2f1c3aff1663ba06f607521"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/AuroraV2InitHandlerTest.java",
+      "bytes": 14567,
+      "sha256": "4568a7657e9beba524d97a874dfa9dfc748300a32ebf22f33b23d175bc4e2fa5"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceMain.java",
+      "bytes": 19497,
+      "sha256": "7f8e21da895d6f162da788bd66f0e65ecda4be42f64d3ded843fc6d4393940e8"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceTest.java",
+      "bytes": 8625,
+      "sha256": "011249a7c493ffd35163f564eb2871e283806e2934002d73139e78e8d16105f4"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CloudRoundUpgradeTest.java",
+      "bytes": 8552,
+      "sha256": "bd12e3a4f86de2967984b3c5b8b5318b05f3348fddb59137c47c0b194e1b4260"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CsvAggregateReference.java",
+      "bytes": 3895,
+      "sha256": "2f9546663af64e330125f6093da9c3c23371e848a6c9c89518754b0e47f2f7fd"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CsvBatcherTest.java",
+      "bytes": 3392,
+      "sha256": "899d2de4983104c183e24dad373b4aa1f37a1be8bcf3c8cb61aae51444771382"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CsvTransformerTest.java",
+      "bytes": 2664,
+      "sha256": "63c84765af0d8f94cbd627449c766edeb9608b02b60ede3f978809fe486d2204"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/HandlerTimingTest.java",
+      "bytes": 3444,
+      "sha256": "81faeae5c3533e99781d53b30f79df50668154e034355be1eff9981b6ede412f"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/JdbcLoadServiceTest.java",
+      "bytes": 8613,
+      "sha256": "ba08db91e47d53f4522cdaa201ba70d2e54d5225de0dd88944c9283bc0eab67e"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/JdbcQueryServiceTest.java",
+      "bytes": 7162,
+      "sha256": "9e53fa2b9ac1cfdfd7fd50b30272628d2683f075f04689c88e7450db61b30e22"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LoadUrlHandlerTest.java",
+      "bytes": 5265,
+      "sha256": "ceb7cfb4fd3eb5dfb166ee2cee361e108e2995964c1a6e11dc976c7c5b24aeae"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalHandlerHttpAdapter.java",
+      "bytes": 6204,
+      "sha256": "142f6a69679d77a801bc0037f37905919855194e67ee147db13a905d3478d383"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalHandlerHttpAdapterTest.java",
+      "bytes": 2945,
+      "sha256": "441e6cdc4db976fe1111e6e35ef5cd4296a248644310fac3b5a300970285c623"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalPrepareValidationMain.java",
+      "bytes": 18720,
+      "sha256": "ba56dcc09958bcfa9cefbd46c93616ddc9b1f56fe1bbc3d590c3fa6770bb1dc9"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalPrepareValidationTest.java",
+      "bytes": 3627,
+      "sha256": "8a7339b93d0d0108d9d60f651071c2568ef114f9c3bb5bd3698736f47cb8a7b0"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalRealTlqMain.java",
+      "bytes": 12348,
+      "sha256": "cd2365c319fc85899c034b7a1f12043f950db875138b9aad2a8eef8a56a31f11"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalRoundHttpMain.java",
+      "bytes": 2469,
+      "sha256": "864c082c5f5db211d6648343ab2c7a7dc258d486f3473f7db8e7b706fdeb678c"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalRoundVerifyMain.java",
+      "bytes": 9955,
+      "sha256": "413495837694f8605bd001292d7573f717f0d18ac599c3876635bebb45897d87"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/LocalRoundVerifyTest.java",
+      "bytes": 2123,
+      "sha256": "235d7d961733380c8292e81e44e5b4e30bc9c3197daae377335fa3bf7f80188c"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/MysqlConnectionFactoryTest.java",
+      "bytes": 1397,
+      "sha256": "b07fb5cf70165b469b777709f21f78c3817562661ba40bd448a34b4714195606"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/MysqlIntegrationMain.java",
+      "bytes": 14706,
+      "sha256": "8586edaa3da402db77a3abc32da865ff6cdfc8727911bcf183529c86faf3d135"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/MysqlQueryIntegrationMain.java",
+      "bytes": 14345,
+      "sha256": "7ee640701edfce1cb9353e1a03b43d6d08c210c95fec54b54428a4d21203b288"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/QueryIntegrationDiagnostics.java",
+      "bytes": 2193,
+      "sha256": "5c4f7a0da1d5a3db0b4ef521380d1d51adf6c3c68536f907c507a5bb7576ef48"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/QueryIntegrationDiagnosticsTest.java",
+      "bytes": 2463,
+      "sha256": "b61430e54ad0221f5fbe9f0458fe302408b55ab82acb410dae17795214e67d91"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/QueryRequestTest.java",
+      "bytes": 1458,
+      "sha256": "257cbf08d6d0a616a1ae5f0276a575a5720de54a0e03b918a83f1cf95aba3bdd"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/QueryRulesTest.java",
+      "bytes": 1352,
+      "sha256": "3e5e2299799e92acc7e539148aae1fb72c0d856a67d3a598b70246edc0985164"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/QueryUrlHandlerTest.java",
+      "bytes": 3967,
+      "sha256": "de9ba5a9078c8ad0d91d9301e7a4cf60da664f3fde1c646e37487ded3359529c"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RdsAdminExactRecoveryTest.java",
+      "bytes": 9805,
+      "sha256": "d3d0a9e5f21efdd0c04ef3071b7b6e31f71d5febf32ffa4e42064e70454d4605"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RdsAdminOnceHandlerTest.java",
+      "bytes": 21830,
+      "sha256": "17702c74b613ec8d6d60446a685ddc18fb8af77ed162d63d7a6e47d998191c12"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RdsAdminRecoveryTest.java",
+      "bytes": 9378,
+      "sha256": "662fd7f68a477e5d3142aed8ac7be227ca5286510e6b0b73d4dfe646f89ea6c6"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RdsProfileTest.java",
+      "bytes": 8211,
+      "sha256": "6c457dad413c1302775932b8705b7da236cbcd7df1e79b3283864258d6016f7a"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RoundDatabaseTest.java",
+      "bytes": 3875,
+      "sha256": "ebb5381faefe50f8925180d222134d58f2dbc2f62131397ad0c1025c57104de6"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RoundHandlerTest.java",
+      "bytes": 3299,
+      "sha256": "a77f1bef34e763cd0b89b1af73d63b0dbd84fdc4d5f3cb1d9aaf97cac386ff9f"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RoundLoadServiceTest.java",
+      "bytes": 1753,
+      "sha256": "f631a5545ca31fc68120772e7ed2c092abc9e54d4494803ccd3bef01e6638e74"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/RoundQueryServiceTest.java",
+      "bytes": 2487,
+      "sha256": "1480456a314c31752d365204d747fa8ad2fb6061618132da1f6083be6d17a3f2"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/SecretCredentialsTest.java",
+      "bytes": 8921,
+      "sha256": "26cb1d740fd576980ef5d70b653c2bad81c94715c3ad573cc62c5556af27eeea"
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/TransformUrlHandlerTest.java",
+      "bytes": 6435,
+      "sha256": "de75dca8c52a097a214bc65d4af68a1cc44e0e438c24288ad9ee14dbe9033de2"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 2150,
+      "sha256": "2cfff29ae68cfe2b8538378c71f8be082d014c130718c0e9b5a78840136ea32b"
+    }
+  ]
+}

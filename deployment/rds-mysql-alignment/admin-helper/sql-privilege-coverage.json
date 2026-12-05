@@ -1,0 +1,122 @@
+{
+  "scope": "ACTUAL_CURRENT_SYNCHRONOUS_RDS_CODE_SQL_AUDIT",
+  "canonicalSha256": "1436c42d730fd79c0b550eda35e38999c345dbfb4de8e980c4470cb5433a71af",
+  "prepare": {
+    "source": "RoundDatabase.prepare/openForRoundPreparation",
+    "requiredGrants": [
+      "CREATE,DROP on payments_raw",
+      "CREATE,DROP on loaded_destination_objects"
+    ],
+    "trackingOperations": [
+      "DROP TABLE IF EXISTS loaded_destination_objects",
+      "CREATE TABLE IF NOT EXISTS loaded_destination_objects"
+    ],
+    "tableDdl": [
+      "CREATE TABLE IF NOT EXISTS loaded_destination_objects (\n    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    object_key VARCHAR(1024) NOT NULL,\n    loaded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\n)",
+      "CREATE TABLE IF NOT EXISTS payments_raw (\n    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n    run_id VARCHAR(1024) NOT NULL,\n    source_object_key VARCHAR(1024) NOT NULL,\n  changeType TEXT,\n  coveredRecipientType TEXT,\n  teachingHospitalCcn TEXT,\n  teachingHospitalId TEXT,\n  teachingHospitalName TEXT,\n  physicianProfileId TEXT,\n  physicianFirstName TEXT,\n  physicianMiddleName TEXT,\n  physicianLastName TEXT,\n  physicianNameSuffix TEXT,\n  recipientPrimaryBusinessStreetAddressLine1 TEXT,\n  recipientPrimaryBusinessStreetAddressLine2 TEXT,\n  recipientCity TEXT,\n  recipientState VARCHAR(255),\n  recipientZipCode TEXT,\n  recipientCountry TEXT,\n  recipientProvince TEXT,\n  recipientPostalCode TEXT,\n  physicianPrimaryType TEXT,\n  physicianSpecialty TEXT,\n  physicianLicenseStateCode1 TEXT,\n  physicianLicenseStateCode2 TEXT,\n  physicianLicenseStateCode3 TEXT,\n  physicianLicenseStateCode4 TEXT,\n  physicianLicenseStateCode5 TEXT,\n  submittingApplicableManufacturerOrApplicableGpoName TEXT,\n  applicableManufacturerOrApplicableGpoMakingPaymentId TEXT,\n  applicableManufacturerOrApplicableGpoMakingPaymentName TEXT,\n  applicableManufacturerOrApplicableGpoMakingPaymentState TEXT,\n  applicableManufacturerOrApplicableGpoMakingPaymentCountry TEXT,\n  totalAmountOfPaymentUsdollars VARCHAR(64),\n  dateOfPayment TEXT,\n  numberOfPaymentsIncludedInTotalAmount TEXT,\n  formOfPaymentOrTransferOfValue TEXT,\n  natureOfPaymentOrTransferOfValue TEXT,\n  cityOfTravel TEXT,\n  stateOfTravel TEXT,\n  countryOfTravel TEXT,\n  physicianOwnershipIndicator TEXT,\n  thirdPartyPaymentRecipientIndicator TEXT,\n  nameOfThirdPartyEntityReceivingPaymentOrTransferOfValue TEXT,\n  charityIndicator TEXT,\n  thirdPartyEqualsCoveredRecipientIndicator TEXT,\n  contextualInformation TEXT,\n  delayInPublicationIndicator TEXT,\n  recordId TEXT,\n  disputeStatusForPublication TEXT,\n  relatedProductIndicator TEXT,\n  coveredOrNoncoveredIndicator1 TEXT,\n  indicateDrugOrBiologicalOrDeviceOrMedicalSupply1 TEXT,\n  productCategoryOrTherapeuticArea1 TEXT,\n  nameOfDrugOrBiologicalOrDeviceOrMedicalSupply1 TEXT,\n  associatedDrugOrBiologicalNdc1 TEXT,\n  coveredOrNoncoveredIndicator2 TEXT,\n  indicateDrugOrBiologicalOrDeviceOrMedicalSupply2 TEXT,\n  productCategoryOrTherapeuticArea2 TEXT,\n  nameOfDrugOrBiologicalOrDeviceOrMedicalSupply2 TEXT,\n  associatedDrugOrBiologicalNdc2 TEXT,\n  coveredOrNoncoveredIndicator3 TEXT,\n  indicateDrugOrBiologicalOrDeviceOrMedicalSupply3 TEXT,\n  productCategoryOrTherapeuticArea3 TEXT,\n  nameOfDrugOrBiologicalOrDeviceOrMedicalSupply3 TEXT,\n  associatedDrugOrBiologicalNdc3 TEXT,\n  coveredOrNoncoveredIndicator4 TEXT,\n  indicateDrugOrBiologicalOrDeviceOrMedicalSupply4 TEXT,\n  productCategoryOrTherapeuticArea4 TEXT,\n  nameOfDrugOrBiologicalOrDeviceOrMedicalSupply4 TEXT,\n  associatedDrugOrBiologicalNdc4 TEXT,\n  coveredOrNoncoveredIndicator5 TEXT,\n  indicateDrugOrBiologicalOrDeviceOrMedicalSupply5 TEXT,\n  productCategoryOrTherapeuticArea5 TEXT,\n  nameOfDrugOrBiologicalOrDeviceOrMedicalSupply5 TEXT,\n  associatedDrugOrBiologicalNdc5 TEXT,\n  programYear VARCHAR(32),\n  paymentPublicationDate TEXT,\n    loaded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    INDEX idx_payments_raw_recipient_state (recipientState),\n    INDEX idx_payments_raw_teaching_hospital_name (teachingHospitalName(255))\n)"
+    ],
+    "indexPrivilegeSeparateFromCreate": false
+  },
+  "load": {
+    "source": "LoadUrlHandler/JdbcLoadService.load",
+    "insertColumns": [
+      "run_id",
+      "source_object_key",
+      "changeType",
+      "coveredRecipientType",
+      "teachingHospitalCcn",
+      "teachingHospitalId",
+      "teachingHospitalName",
+      "physicianProfileId",
+      "physicianFirstName",
+      "physicianMiddleName",
+      "physicianLastName",
+      "physicianNameSuffix",
+      "recipientPrimaryBusinessStreetAddressLine1",
+      "recipientPrimaryBusinessStreetAddressLine2",
+      "recipientCity",
+      "recipientState",
+      "recipientZipCode",
+      "recipientCountry",
+      "recipientProvince",
+      "recipientPostalCode",
+      "physicianPrimaryType",
+      "physicianSpecialty",
+      "physicianLicenseStateCode1",
+      "physicianLicenseStateCode2",
+      "physicianLicenseStateCode3",
+      "physicianLicenseStateCode4",
+      "physicianLicenseStateCode5",
+      "submittingApplicableManufacturerOrApplicableGpoName",
+      "applicableManufacturerOrApplicableGpoMakingPaymentId",
+      "applicableManufacturerOrApplicableGpoMakingPaymentName",
+      "applicableManufacturerOrApplicableGpoMakingPaymentState",
+      "applicableManufacturerOrApplicableGpoMakingPaymentCountry",
+      "totalAmountOfPaymentUsdollars",
+      "dateOfPayment",
+      "numberOfPaymentsIncludedInTotalAmount",
+      "formOfPaymentOrTransferOfValue",
+      "natureOfPaymentOrTransferOfValue",
+      "cityOfTravel",
+      "stateOfTravel",
+      "countryOfTravel",
+      "physicianOwnershipIndicator",
+      "thirdPartyPaymentRecipientIndicator",
+      "nameOfThirdPartyEntityReceivingPaymentOrTransferOfValue",
+      "charityIndicator",
+      "thirdPartyEqualsCoveredRecipientIndicator",
+      "contextualInformation",
+      "delayInPublicationIndicator",
+      "recordId",
+      "disputeStatusForPublication",
+      "relatedProductIndicator",
+      "coveredOrNoncoveredIndicator1",
+      "indicateDrugOrBiologicalOrDeviceOrMedicalSupply1",
+      "productCategoryOrTherapeuticArea1",
+      "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply1",
+      "associatedDrugOrBiologicalNdc1",
+      "coveredOrNoncoveredIndicator2",
+      "indicateDrugOrBiologicalOrDeviceOrMedicalSupply2",
+      "productCategoryOrTherapeuticArea2",
+      "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply2",
+      "associatedDrugOrBiologicalNdc2",
+      "coveredOrNoncoveredIndicator3",
+      "indicateDrugOrBiologicalOrDeviceOrMedicalSupply3",
+      "productCategoryOrTherapeuticArea3",
+      "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply3",
+      "associatedDrugOrBiologicalNdc3",
+      "coveredOrNoncoveredIndicator4",
+      "indicateDrugOrBiologicalOrDeviceOrMedicalSupply4",
+      "productCategoryOrTherapeuticArea4",
+      "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply4",
+      "associatedDrugOrBiologicalNdc4",
+      "coveredOrNoncoveredIndicator5",
+      "indicateDrugOrBiologicalOrDeviceOrMedicalSupply5",
+      "productCategoryOrTherapeuticArea5",
+      "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply5",
+      "associatedDrugOrBiologicalNdc5",
+      "programYear",
+      "paymentPublicationDate"
+    ],
+    "placeholderCount": 77,
+    "requiredGrants": [
+      "SELECT,INSERT on payments_raw"
+    ],
+    "trackingTableSql": [],
+    "transaction": "one batch, one commit; no retry or upsert"
+  },
+  "query": {
+    "source": "RoundQueryService",
+    "requiredGrants": [
+      "SELECT on payments_raw"
+    ],
+    "trackingTableSql": [],
+    "sql": [
+      "WITH payment_amounts AS (\n    SELECT\n        recipientState,\n        teachingHospitalName,\n        CASE\n            WHEN TRIM(totalAmountOfPaymentUsdollars) REGEXP '^-?[0-9]+(\\\\.[0-9]+)?$'\n            THEN CAST(TRIM(totalAmountOfPaymentUsdollars) AS DECIMAL(30, 2))\n            ELSE 0\n        END AS amount\n    FROM payments_raw\n)\nSELECT COUNT(*) AS record_count, COALESCE(SUM(amount), 0) AS total_amount\nFROM payment_amounts",
+      "WITH payment_amounts AS (\n    SELECT\n        recipientState,\n        teachingHospitalName,\n        CASE\n            WHEN TRIM(totalAmountOfPaymentUsdollars) REGEXP '^-?[0-9]+(\\\\.[0-9]+)?$'\n            THEN CAST(TRIM(totalAmountOfPaymentUsdollars) AS DECIMAL(30, 2))\n            ELSE 0\n        END AS amount\n    FROM payments_raw\n)\nSELECT\n    recipientState,\n    COUNT(*) AS record_count,\n    COALESCE(SUM(amount), 0) AS total_amount\nFROM payment_amounts\nGROUP BY recipientState\nORDER BY recipientState",
+      "WITH payment_amounts AS (\n    SELECT\n        recipientState,\n        teachingHospitalName,\n        CASE\n            WHEN TRIM(totalAmountOfPaymentUsdollars) REGEXP '^-?[0-9]+(\\\\.[0-9]+)?$'\n            THEN CAST(TRIM(totalAmountOfPaymentUsdollars) AS DECIMAL(30, 2))\n            ELSE 0\n        END AS amount\n    FROM payments_raw\n)\nSELECT\n    teachingHospitalName,\n    COUNT(*) AS record_count,\n    COALESCE(SUM(amount), 0) AS total_amount\nFROM payment_amounts\nGROUP BY teachingHospitalName\nORDER BY teachingHospitalName"
+    ]
+  },
+  "metadata": "CURRENT_USER/VERSION/session mode, own metadata/privilege views and SHOW own grants require no application mysql.user or master grants",
+  "helperOnly": "master reads safe mysql.user columns/counts; fixed-schema DDL, bound CREATE USER, exact four GRANTs; no DROP/ALTER/DELETE/UPDATE"
+}

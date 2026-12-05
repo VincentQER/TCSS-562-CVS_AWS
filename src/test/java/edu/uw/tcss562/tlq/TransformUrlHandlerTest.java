@@ -58,7 +58,7 @@ class TransformUrlHandlerTest {
         String csv = csv();
         var handler = new TransformUrlHandler();
         var response = handler.handleRequest(event(Base64.getEncoder().encodeToString(csv.getBytes(StandardCharsets.UTF_8)), true), null);
-        assertEquals(handler.handleRequest(event(csv, false), null), response);
+        assertEquals(handler.handleRequest(event(csv, false), null).get("body"), response.get("body"));
     }
 
     @Test void invalidCsvReturns400() throws Exception {
@@ -111,7 +111,10 @@ class TransformUrlHandlerTest {
         var success = new TransformUrlHandler().handleRequest(request, null);
         int envelopeBytes = mapper.writeValueAsBytes(success).length;
         assertTrue(envelopeBytes > ((String) success.get("body")).getBytes(StandardCharsets.UTF_8).length);
-        assertEquals(success, new TransformUrlHandler(100_000, envelopeBytes).handleRequest(request, null));
-        assertError(new TransformUrlHandler(100_000, envelopeBytes - 1).handleRequest(request, null), 413, "RESPONSE_TOO_LARGE");
+        var bounded = new TransformUrlHandler(100_000, envelopeBytes + 128).handleRequest(request, null);
+        assertEquals(200, bounded.get("statusCode"));
+        assertEquals(success.get("body"), bounded.get("body"));
+        assertTrue(mapper.writeValueAsBytes(bounded).length <= envelopeBytes + 128);
+        assertError(new TransformUrlHandler(100_000, envelopeBytes - 128).handleRequest(request, null), 413, "RESPONSE_TOO_LARGE");
     }
 }

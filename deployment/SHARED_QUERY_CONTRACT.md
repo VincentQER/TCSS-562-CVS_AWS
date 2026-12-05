@@ -1,39 +1,49 @@
-# 两套 TLQ Pipeline 共享 SQL 与输入输出草案
+# Shared SQL and Input/Output Contract Draft for Both TLQ Pipelines
 
-版本：shared-query-draft-v1，对应当前客户端代码 QueryRules 的 provisional-v1。
-已确认的是“两套 pipeline 使用相同查询”；下述金额、空值、精度、舍入及接口细节仍需队友逐项确认，不能视为最终共同契约。
-本文件只整理已有实现，没有修改代码、表或数据，也没有执行 SQL 或部署。
+Version: `shared-query-draft-v1`, corresponding to `provisional-v1` in the current client's `QueryRules`.
 
-## 适用范围与验证证据
+**Confirmed shared decision:** both pipelines will use the same queries.
 
-- 来源：JdbcQueryService、QueryRules、QueryRequest、QueryUrlHandler。
-- 本地 MySQL 8.4.9 / Connector/J 8.4.0 已验证，Query 成功报告为 query-mysql-it-5ae74120-0604-41b6-9c22-a1fa13f924f3.json。
-- 报告有 9 项通过检查，包含六个已加载 run 的 30 次聚合/过滤对照。Aurora 和云端 Load/Query 尚未验证。
-- 此处小样例是为双方手工对照而整理的预期示例，不是上述报告保存的真实业务输出，也未新增为数据库夹具。
-- 输入仍为原 75 字段字符串 JSON；金额字段 totalAmountOfPaymentUsdollars，不添加客户端类型化字段。
-- 源重复行保留，Record_ID 无去重或唯一约束，SQL 不使用 DISTINCT。
-- 必须限定 run_id；同步与异步实验可用不同 run_id，但对相同源数据执行相同业务查询后结果应一致。
+**Pending shared approval:** the amount validation, null handling, precision, rounding, and interface details below still require item-by-item agreement. They are not yet a final shared contract.
 
-## 字段、参数与安全约定
+This document describes the existing reference implementation. It does not change the code, schema, data, or business rules.
 
-| API 名称 | 当前数据库列/含义 |
+## Scope and Reference Behavior
+
+- Reference components: `JdbcQueryService`, `QueryRules`, `QueryRequest`, and `QueryUrlHandler`.
+- The reference implementation has been tested with MySQL 8.4.9 and Connector/J 8.4.0. Aurora and the deployed Load/Query functions have not yet been validated. Passing those tests does not establish final agreement on the proposed rules.
+- The small examples below are expected results for manual comparison between the pipelines. They are illustrative, not captured production results or additional database fixtures.
+- Input remains the original JSON contract with 75 string fields. The payment amount field is `totalAmountOfPaymentUsdollars`; no typed amount field is added to the client payload.
+- Source duplicates are preserved. `Record_ID` is not used for deduplication or as a unique constraint, and the SQL does not use `DISTINCT`.
+- Every query must be restricted to a `run_id`. The synchronous and asynchronous experiments may use different `run_id` values, but the same business query over the same source data must produce equivalent results.
+
+The following sections describe current reference behavior for shared review. Details marked as provisional remain subject to agreement.
+
+## Fields, Parameters, and Query Safety
+
+| API name | Current database column or meaning |
 | --- | --- |
-| run_id（请求头 X-TLQ-Run-Id） | run_id，必填且非空白 |
-| state | recipientState，文本 |
-| year | programYear，文本，过滤值例如 "2018"，不是 JSON 数字 |
-| count | COUNT(*)，含重复行和空金额行 |
-| sum / avg | 对校验后的支付金额 DECIMAL 聚合 |
+| `run_id` (request header `X-TLQ-Run-Id`) | `run_id`; required and must not be blank |
+| `state` | `recipientState`, stored as text |
+| `year` | `programYear`, stored as text; a filter value such as `"2018"` is a JSON string, not a number |
+| `count` | `COUNT(*)`, including duplicate rows and rows with missing amounts |
+| `sum` / `avg` | Aggregates over validated payment amounts converted to `DECIMAL` |
 
-允许分组：不分组、state、year、state+year（也支持请求白名单顺序 year+state）。
-过滤仅允许 state、year；可省略某项条件。禁止客户端提供 SQL、表名、表达式或自定义排序。
-表名由服务端配置映射，以下用当前本地 payments_raw；另一 pipeline 若表名不同，只能由服务端替换为受限标识符。
-所有 ? 均为 JDBC PreparedStatement 参数，不能直接粘贴到 mysql 客户端当作完整可执行 SQL。
-州/年份参数使用 setString；不自动 trim 或转大写，比较/排序取决于数据库排序规则。
-本地夹具为 utf8mb4_0900_bin；正式库字符集、排序规则、空州/空年份的语义仍需统一。
+Allowed grouping options are no grouping, `state`, `year`, and `state` + `year`. The allowlist also accepts the requested order `year` + `state`.
 
-## 共享 SQL A：仅 COUNT(*)
+Only `state` and `year` filters are allowed; either filter may be omitted. Clients must not supply SQL, table names, expressions, or custom sort orders.
 
-不带过滤的当前 SQL：
+The table name is configured on the server. The examples use `payments_raw`. If the other pipeline uses a different table name, it must be substituted on the server using a validated identifier.
+
+Every `?` is a JDBC `PreparedStatement` parameter. These statements cannot be pasted unchanged into the `mysql` client as complete executable SQL.
+
+State and year parameters use `setString`. Values are not automatically trimmed or converted to uppercase. Comparisons and ordering depend on the database collation.
+
+The tested reference schema uses `utf8mb4_0900_bin`. The final character set, collation, and treatment of empty state/year values still need to be aligned.
+
+## Shared SQL A: COUNT(*) Only
+
+Current SQL without optional filters:
 
 ```sql
 WITH filtered AS (
@@ -46,8 +56,9 @@ SELECT COUNT(*) AS row_count
 FROM filtered;
 ```
 
-参数顺序：[run_id]。仅 COUNT 不检查金额格式，非法金额也不会阻止记录计数。
-加过滤时在 filtered 的 WHERE 中增加固定片段，不改变记录来源或使用数值隐式比较：
+Parameter order: `[run_id]`. A count-only query does not validate amount syntax, so an invalid amount does not prevent its row from being counted.
+
+To add filters, append fixed predicates to the `WHERE` clause in `filtered`. Do not change the source rows or introduce implicit numeric comparisons:
 
 ```sql
 WHERE run_id = ?
@@ -55,12 +66,13 @@ WHERE run_id = ?
   AND programYear = ?
 ```
 
-启用两项过滤后的参数顺序：[run_id, state, year]。若只启用一项，只添加该列条件和相应参数；省略条件与传空字符串不同。
-按州计数时 SELECT 增加 `state`，并添加 GROUP BY `state` ORDER BY `state`；按年或双字段同理，字段只来自白名单。
+With both filters enabled, the parameter order is `[run_id, state, year]`. If only one filter is enabled, add only that column's predicate and parameter. Omitting a filter is different from passing an empty string.
 
-## 共享 SQL B：按州和年份统计 COUNT/SUM/AVG
+For counts grouped by state, add `state` to the `SELECT` list and append `GROUP BY state ORDER BY state`, quoting the identifier as in the SQL examples. Apply the same approach to year or both fields. Grouping columns must come only from the allowlist.
 
-以下是当前实现的同等格式化 SQL，保留分类和非法计数，不把非法行过滤掉：
+## Shared SQL B: COUNT/SUM/AVG Grouped by State and Year
+
+The following is the current implementation's SQL with equivalent formatting. It retains amount classification and the invalid-value count rather than filtering invalid rows out:
 
 ```sql
 WITH filtered AS (
@@ -99,59 +111,70 @@ GROUP BY `state`, `year`
 ORDER BY `state`, `year`;
 ```
 
-参数依次为：
+Bind the parameters in this order:
 
-1. run_id。
-2. `^-?[0-9]{1,18}([.][0-9]{1,2})?$`。
-3. `[^0-9.-]`。
+1. `run_id`.
+2. `^-?[0-9]{1,18}([.][0-9]{1,2})?$`.
+3. `[^0-9.-]`.
 
-若增加州、年份过滤，固定 WHERE 条件仍放在 filtered 中，参数顺序变为 [run_id, state, year, 金额正则, 非法字符正则]。
-按州聚合：最终 SELECT 仅保留 `state` 分组列，GROUP BY / ORDER BY 也仅保留 `state`；按年同理。
-无分组：最终 SELECT 去掉全部分组列，并去掉 GROUP BY / ORDER BY；其他聚合及校验表达式不变。
-以上变体已由当前测试覆盖；不使用 GROUP BY ?，不把绑定参数当作列名。
+If state and year filters are added, keep their fixed predicates in `filtered`. The parameter order becomes `[run_id, state, year, amount-validation regex, forbidden-character regex]`.
 
-amount_status：0=缺失，1=合法，2=非法。CAST 只在合法 CASE 分支内执行，不依赖 WHERE/AND 执行顺序或 CTE 必然物化。
-第二个正则会拒绝末尾换行等不允许字符，避免单靠 $ 锚点放过尾随换行。
-同一 SQL 完成筛选、分类和聚合；不得改为先检查一次、再用另一快照查询未校验文本。
+For grouping by state only, retain only `state` as the grouping column in the final `SELECT`, `GROUP BY`, and `ORDER BY`. Apply the same approach for year only.
 
-## 必须配套的结果检查与格式化（仅 SQL 不足以实现完整契约）
+For an ungrouped query, remove all grouping columns from the final `SELECT` and omit `GROUP BY` and `ORDER BY`. Keep the aggregate and validation expressions unchanged.
 
-- 只要某一结果组 invalid_count > 0，整个金额 Query 失败；不能返回该组或其他已计算组的部分成功结果。
-- 不可将非法值改成 0；也不能将 amount_decimal=NULL 的非法值与缺失值混同后静默忽略。
-- SQLWarning、转换溢出或其他 SQL 错误均失败，不输出部分结果，不回显原文或 JDBC 异常。
-- JSON count 来自 row_count，amountCount 来自 amount_count，都是整数。
-- JSON sum 为 amount_sum 的精确十进制字符串，固定两位小数；不重新 CAST 成单笔 DECIMAL(20,2)。
-- MySQL 实际计算并返回 amount_avg。但 JSON avg 当前使用数据库已聚合的 amount_sum / amount_count，最后一次舍入到四位，HALF_UP。
-  当前 Java 使用 BigDecimal.divide；只格式化每组聚合结果，不读取明细重新聚合。
-- 另一 pipeline 必须采用相同最终除法/舍入，不能直接 ROUND 一个中间精度不足的 SQL AVG，否则可能双重舍入而不一致。
-- 本地已记录 div_precision_increment=4；仍不能将它当作两套环境永远相同的保证。
-- count-only 请求只返回选定分组键与 count；金额请求额外返回 amountCount，并只返回选定的 sum/avg/count 指标。
+These variants are covered by the reference tests. Do not use `GROUP BY ?` or treat a bound parameter as a column identifier.
 
-## 暂定金额及空值规则：仍待队友确认
+`amount_status` means: `0` = missing, `1` = valid, and `2` = invalid. The `CAST` runs only in the valid branch of the `CASE` expression. Correctness does not depend on the evaluation order of `WHERE`/`AND` conditions or on a CTE being materialized.
 
-| 输入情况 | 当前 provisional-v1 行为 |
+The second regex rejects disallowed characters such as a trailing newline. This avoids relying solely on the `$` anchor, which can otherwise allow a trailing newline.
+
+Filtering, classification, and aggregation must occur in the same SQL statement. Do not validate in one query and then aggregate unchecked text from a different database snapshot.
+
+## Required Result Checks and Formatting
+
+SQL alone does not implement the complete proposed contract. The service must also apply these checks and formatting rules:
+
+- If any result group has `invalid_count > 0`, the entire amount query fails. Do not return partial success for that group or for other groups already calculated.
+- Do not replace invalid values with zero. Invalid values whose `amount_decimal` is `NULL` must not be silently treated as missing values and ignored.
+- Any `SQLWarning`, conversion overflow, or other SQL error causes failure. Do not return partial results or expose the original value or JDBC exception.
+- JSON `count` comes from `row_count`, and `amountCount` comes from `amount_count`. Both are integers.
+- JSON `sum` is the exact decimal string from `amount_sum`, formatted with two decimal places. Do not cast the aggregate back to the per-record `DECIMAL(20,2)` type.
+- MySQL calculates and returns `amount_avg`. However, the current JSON `avg` is calculated from the database's aggregated `amount_sum / amount_count`, rounded once to four decimal places using `HALF_UP`. The Java implementation uses `BigDecimal.divide` only to format each group's aggregate result; it does not retrieve detail rows and aggregate them again.
+- Both pipelines must use the same final division and rounding procedure. Rounding an SQL `AVG` that already has insufficient intermediate precision can introduce double rounding and inconsistent results.
+- The tested reference environment used `div_precision_increment=4`. Do not assume this setting will always be identical in both environments.
+- A count-only request returns only the selected grouping keys and `count`. An amount request also returns `amountCount` and includes only the requested `sum`, `avg`, and/or `count` metrics.
+
+## Provisional Amount and Null Rules: Pending Shared Approval
+
+| Input | Current `provisional-v1` behavior |
 | --- | --- |
-| 空字符串或 SQL NULL | 缺失，保留行；COUNT 计入，SUM/AVG 不计入 |
-| "0"、"0.00" | 合法零金额，计入 amountCount 和 AVG 分母 |
-| 纯空格、首尾空格、尾随换行 | 非法，不 trim |
-| "-2.50" | 合法负数；允许负号，不允许正号 |
-| "00.01" | 合法前导零，但整数部分字符仍计入 18 位上限 |
-| "+1"、"1e2"、"1,000"、"$1"、"1x" | 非法 |
-| ".1"、"1."、"1.234" | 非法；必须有整数位，最多两位小数 |
-| 超过 18 位整数或非 ASCII 数字 | 非法，即使前导零使数值看起来未超范围 |
+| Empty string or SQL `NULL` | Missing amount; retain the row. Include it in COUNT, but exclude it from SUM/AVG. |
+| `"0"`, `"0.00"` | Valid zero amount; include it in `amountCount` and the AVG denominator. |
+| Spaces only, leading/trailing spaces, or a trailing newline | Invalid; do not trim. |
+| `"-2.50"` | Valid negative amount. A minus sign is allowed; a plus sign is not. |
+| `"00.01"` | Valid leading zeros, but all integer-part characters still count toward the 18-digit limit. |
+| `"+1"`, `"1e2"`, `"1,000"`, `"$1"`, `"1x"` | Invalid. |
+| `".1"`, `"1."`, `"1.234"` | Invalid. At least one integer digit is required, with at most two fractional digits. |
+| More than 18 integer digits, or non-ASCII digits | Invalid, even when leading zeros make the numeric value appear to fit. |
 
-单笔合法范围对应 DECIMAL(20,2)，最大绝对值 999999999999999999.99；校验位数后才转换，不截断、不夹取、不逐笔舍入。
-SUM 允许超过单笔范围，但数据库累计溢出仍需明确失败。不得使用 FLOAT/DOUBLE。
-AVG 分母为 amountCount，不是 COUNT(*)；重复的合法金额各自参与累计和分母。
-全部金额缺失的分组 sum=null、avg=null、amountCount=0；count 仍为实际行数。
-无分组且无匹配行返回一条 count=0、amountCount=0、sum=null、avg=null；有分组且无匹配行返回 results=[]。
+Valid individual amounts must fit `DECIMAL(20,2)`, with a maximum absolute value of `999999999999999999.99`. Validate the digit limits before conversion. Do not truncate, clamp, or round individual amounts.
 
-## 输入输出示例（人工小样例，非新增数据库数据）
+SUM may exceed the range of an individual amount, but a database aggregate overflow must still cause an explicit failure. Do not use `FLOAT` or `DOUBLE`.
 
-下表仅投影 75 字段中的三列；不是可以直接提交给 Load 的完整 75 字段 JSON。
-全部属于 run_id=demo-shared-01。第 1、2 行假定完整 75 字段完全相同，仍各保留一行。
+The AVG denominator is `amountCount`, not `COUNT(*)`. Each retained duplicate with a valid amount contributes separately to both the sum and the denominator.
 
-| 源行 | recipientState | programYear | totalAmountOfPaymentUsdollars |
+For a group in which every amount is missing, return `sum=null`, `avg=null`, and `amountCount=0`; `count` remains the actual number of rows.
+
+An ungrouped query with no matching rows returns one result with `count=0`, `amountCount=0`, `sum=null`, and `avg=null`. A grouped query with no matching rows returns `results=[]`.
+
+## Input/Output Examples
+
+The table below shows only three of the 75 fields. It is not a complete 75-field JSON payload that can be submitted directly to Load.
+
+All rows belong to `run_id=demo-shared-01`. Rows 1 and 2 are assumed to be identical across all 75 fields; both rows are retained.
+
+| Source row | recipientState | programYear | totalAmountOfPaymentUsdollars |
 | --- | --- | --- | --- |
 | 1 | WA | 2018 | "10.00" |
 | 2 | WA | 2018 | "10.00" |
@@ -161,28 +184,29 @@ AVG 分母为 amountCount，不是 COUNT(*)；重复的合法金额各自参与�
 | 6 | CA | 2018 | "0.00" |
 | 7 | CA | 2019 | "" |
 
-其他 run 即使有相同记录，也不进入本次结果。
-客户端暂定请求统一为 POST application/json，头 X-TLQ-Run-Id: demo-shared-01。
+Records from other runs are excluded, even if their contents are identical.
 
-### 仅计数
+The proposed client interface is `POST` with `Content-Type: application/json` and the header `X-TLQ-Run-Id: demo-shared-01`.
 
-请求：`{"metrics":["count"]}`。
+### Count Only
+
+Request: `{"metrics":["count"]}`.
 
 ```json
 {"runId":"demo-shared-01","rulesVersion":"provisional-v1","results":[{"count":7}]}
 ```
 
-### 不分组的金额聚合
+### Ungrouped Amount Aggregation
 
-请求：`{"metrics":["count","sum","avg"]}`。
+Request: `{"metrics":["count","sum","avg"]}`.
 
 ```json
 {"runId":"demo-shared-01","rulesVersion":"provisional-v1","results":[{"count":7,"amountCount":5,"sum":"23.05","avg":"4.6100"}]}
 ```
 
-### 按州分组
+### Group by State
 
-请求：`{"groupBy":["state"],"metrics":["count","sum","avg"]}`，results 为：
+Request: `{"groupBy":["state"],"metrics":["count","sum","avg"]}`. The `results` array is:
 
 ```json
 [
@@ -191,9 +215,9 @@ AVG 分母为 amountCount，不是 COUNT(*)；重复的合法金额各自参与�
 ]
 ```
 
-### 按年份分组
+### Group by Year
 
-请求：`{"groupBy":["year"],"metrics":["count","sum","avg"]}`，results 为：
+Request: `{"groupBy":["year"],"metrics":["count","sum","avg"]}`. The `results` array is:
 
 ```json
 [
@@ -202,9 +226,9 @@ AVG 分母为 amountCount，不是 COUNT(*)；重复的合法金额各自参与�
 ]
 ```
 
-### 按州和年份分组
+### Group by State and Year
 
-请求：`{"groupBy":["state","year"],"metrics":["count","sum","avg"]}`，results 为：
+Request: `{"groupBy":["state","year"],"metrics":["count","sum","avg"]}`. The `results` array is:
 
 ```json
 [
@@ -215,34 +239,37 @@ AVG 分母为 amountCount，不是 COUNT(*)；重复的合法金额各自参与�
 ]
 ```
 
-### 同时过滤州和年份
+### Filter by Both State and Year
 
-请求：`{"filters":{"state":"WA","year":"2018"},"groupBy":["state"],"metrics":["count","sum","avg"]}`，results 为：
+Request: `{"filters":{"state":"WA","year":"2018"},"groupBy":["state"],"metrics":["count","sum","avg"]}`. The `results` array is:
 
 ```json
 [{"state":"WA","count":3,"amountCount":2,"sum":"20.00","avg":"10.0000"}]
 ```
 
-### 非法金额与空结果
+### Invalid Amounts and Empty Results
 
-另一个 run 仅有金额 "12oops" 的一行：count-only 返回 count=1；请求 sum 或 avg 则整个 HTTP 请求返回 422：
+Suppose another run contains a single row with the amount `"12oops"`. A count-only query returns `count=1`. A request for `sum` or `avg` fails the entire HTTP request with status `422`:
 
 ```json
 {"error":"INVALID_AMOUNT","message":"A nonempty amount is invalid; no aggregate results returned"}
 ```
 
-不存在的 run 不分组金额查询：results=[{"count":0,"amountCount":0,"sum":null,"avg":null}]。
-不存在的 run 按州分组：results=[]。两者都不是数据库或 run_id 参数错误。
+For a nonexistent run, an ungrouped amount query returns `results=[{"count":0,"amountCount":0,"sum":null,"avg":null}]`.
 
-## 队友确认清单
+For a nonexistent run grouped by state, return `results=[]`. Neither case is a database error or an invalid `run_id` parameter.
 
-- 本文件字段映射、run_id 传递、白名单、COUNT(*) 和重复行语义是否完全一致。
-- 是否接受当前负号、前导零长度限制、不 trim、空金额/非法金额规则及整个请求失败策略。
-- 是否采用 DECIMAL(20,2)、sum 两位、avg 四位、HALF_UP，以及基于 SUM/amountCount 的最终精确格式化。
-- 正式字符集/排序规则、州/年份大小写与空字符串分组语义、稳定排序及 JSON 字段名。
-- count-only 是否保持不校验金额，空匹配和全空金额结果是否一致。
-- 共享测试数据、代表性 run、性能实验查询清单、负载与统计范围；两套 run_id 可不同，但查询条件和输入内容须对齐。
-- 当前应用限制（64 KiB 请求、10,000 分组、5 MiB 完整响应）是否需要共同约定；超限报错，不截断统计。
-- 最终 Aurora 引擎版本和区域兼容性仍需验证。本地通过不代表云端或最终规则已确认。
+## Items to Confirm Together
 
-本次仅新增共享说明并链接到交接文档；没有修改实现、执行 SQL、创建资源、部署、提交或推送。
+- Verify that both implementations use the same field mappings, `run_id` transport, allowlists, `COUNT(*)` behavior, and duplicate-row semantics.
+- Agree on negative amounts, leading-zero length limits, no trimming, missing/invalid amount handling, and failure of the entire request when an invalid amount is found.
+- Confirm `DECIMAL(20,2)`, two decimal places for `sum`, four for `avg`, `HALF_UP`, and final exact formatting based on `SUM/amountCount`.
+- Align the production character set/collation, state/year case sensitivity, grouping of empty strings, deterministic ordering, and JSON field names.
+- Confirm that count-only queries do not validate amounts, and that no-match and all-missing-amount results are identical.
+- Agree on shared test data, representative runs, performance-experiment queries, workloads, and the records included in each measurement. The two `run_id` values may differ, but input contents and query conditions must match.
+- Decide whether the current application limits should be shared: a 64 KiB request, 10,000 groups, and a 5 MiB complete response. Exceeding a limit must produce an error, not truncated statistics.
+- Verify compatibility with the final Aurora engine version and region. Reference testing does not establish cloud compatibility or final approval of the proposed rules.
+
+## Internal Reference Evidence
+
+The local MySQL 8.4.9 / Connector/J 8.4.0 Query report query-mysql-it-5ae74120-0604-41b6-9c22-a1fa13f924f3.json passed 9 checks, including 30 aggregation/filter comparisons across six previously loaded runs. The examples above are manually derived expected examples, not captured detail output or new database fixtures. The original documentation-only milestone changed no code/schema/data, executed no SQL, and created/deployed/committed/pushed nothing. The separate _EN copy is intended for teammate sharing and omits these internal records.

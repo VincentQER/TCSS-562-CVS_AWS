@@ -32,3 +32,9 @@ credentials
 *.log
 /output.json
 
+# Machine-specific deployment choices; example configuration stays versioned
+/deployment/aurora/config.local.json
+
+# Local round mutual exclusion and manual recovery state
+/.local-round.lock
+

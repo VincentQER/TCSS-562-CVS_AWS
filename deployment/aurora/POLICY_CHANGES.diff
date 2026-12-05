@@ -1,0 +1,598 @@
+--- prior-review/developer-cleanup-policy.review.json
++++ administrator-split/developer-cleanup-policy.review.json
+@@ -1,150 +1,6 @@
+ {
+   "Version": "2012-10-17",
+   "Statement": [
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "cloudformation:DeleteStack",
+-        "cloudformation:DescribeStacks",
+-        "cloudformation:DescribeStackEvents"
+-      ],
+-      "Resource": [
+-        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-infra/*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:ModifyDBCluster",
+-        "rds:DeleteDBCluster",
+-        "rds:DeleteDBInstance",
+-        "rds:DeleteDBSubnetGroup"
+-      ],
+-      "Resource": [
+-        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+-        "arn:aws:rds:us-east-2:803964124311:db:tcss562-sync-writer",
+-        "arn:aws:rds:us-east-2:803964124311:subgrp:tcss562-sync-db-subnets"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:CreateDBClusterSnapshot"
+-      ],
+-      "Resource": [
+-        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+-        "arn:aws:rds:us-east-2:803964124311:cluster-snapshot:*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:AddTagsToResource"
+-      ],
+-      "Resource": [
+-        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+-        "arn:aws:rds:us-east-2:803964124311:db:tcss562-sync-writer",
+-        "arn:aws:rds:us-east-2:803964124311:subgrp:tcss562-sync-db-subnets"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:AddTagsToResource"
+-      ],
+-      "Resource": "arn:aws:rds:us-east-2:803964124311:cluster-snapshot:*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "aws:ResourceTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:DescribeDBClusterSnapshots"
+-      ],
+-      "Resource": "*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:DescribeDBEngineVersions",
+-        "rds:DescribeOrderableDBInstanceOptions",
+-        "rds:DescribeDBClusters",
+-        "rds:DescribeDBInstances",
+-        "rds:DescribeDBSubnetGroups",
+-        "ec2:DescribeVpcs",
+-        "ec2:DescribeVpcAttribute",
+-        "ec2:DescribeSubnets",
+-        "ec2:DescribeSecurityGroups",
+-        "ec2:DescribeRouteTables",
+-        "ec2:DescribeNetworkAcls",
+-        "ec2:DescribeVpcEndpoints",
+-        "ec2:DescribeNetworkInterfaces",
+-        "ec2:DescribeAvailabilityZones"
+-      ],
+-      "Resource": "*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:DeleteSecurityGroup",
+-        "ec2:RevokeSecurityGroupIngress",
+-        "ec2:RevokeSecurityGroupEgress"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:security-group/*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "ec2:ResourceTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:DeleteVpcEndpoints"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:vpc-endpoint/*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "ec2:ResourceTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+     {
+       "Effect": "Allow",
+       "Action": [
+@@ -155,8 +11,7 @@
+       ],
+       "Resource": [
+         "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query",
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-init"
++        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+       ],
+       "Condition": {
+         "StringEquals": {
+@@ -172,10 +27,8 @@
+       "Resource": [
+         "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
+         "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-init",
+         "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-init:*"
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*"
+       ],
+       "Condition": {
+         "StringEquals": {
+--- prior-review/developer-functions-policy.review.json
++++ administrator-split/developer-functions-policy.review.json
+@@ -5,14 +5,75 @@
+       "Effect": "Allow",
+       "Action": [
+         "lambda:CreateFunction",
++        "lambda:UpdateFunctionCode",
++        "lambda:UpdateFunctionConfiguration",
+         "lambda:GetFunction",
+         "lambda:GetFunctionConfiguration",
+         "lambda:PutFunctionConcurrency"
+       ],
+       "Resource": [
+         "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query",
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-init"
++        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
++      ],
++      "Condition": {
++        "StringEquals": {
++          "aws:RequestedRegion": "us-east-2"
++        }
++      }
++    },
++    {
++      "Effect": "Allow",
++      "Action": [
++        "iam:PassRole"
++      ],
++      "Resource": [
++        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
++        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec"
++      ],
++      "Condition": {
++        "StringEquals": {
++          "iam:PassedToService": "lambda.amazonaws.com"
++        }
++      }
++    },
++    {
++      "Effect": "Allow",
++      "Action": [
++        "iam:GetRole"
++      ],
++      "Resource": [
++        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
++        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec"
++      ]
++    },
++    {
++      "Effect": "Allow",
++      "Action": [
++        "logs:CreateLogGroup",
++        "logs:PutRetentionPolicy",
++        "logs:TagResource"
++      ],
++      "Resource": [
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query",
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*"
++      ],
++      "Condition": {
++        "StringEquals": {
++          "aws:RequestedRegion": "us-east-2"
++        }
++      }
++    },
++    {
++      "Effect": "Allow",
++      "Action": [
++        "logs:DescribeLogStreams",
++        "logs:FilterLogEvents"
++      ],
++      "Resource": [
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
++        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*"
+       ],
+       "Condition": {
+         "StringEquals": {
+@@ -38,79 +99,16 @@
+     {
+       "Effect": "Allow",
+       "Action": [
+-        "iam:PassRole"
++        "lambda:CreateFunctionUrlConfig"
+       ],
+       "Resource": [
+-        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+-        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+-        "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
++        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
++        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+       ],
+       "Condition": {
+         "StringEquals": {
+-          "iam:PassedToService": "lambda.amazonaws.com"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "iam:GetRole"
+-      ],
+-      "Resource": [
+-        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+-        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+-        "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+-      ]
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "logs:CreateLogGroup",
+-        "logs:PutRetentionPolicy",
+-        "logs:TagResource"
+-      ],
+-      "Resource": [
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-init",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-init:*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "logs:DescribeLogStreams",
+-        "logs:FilterLogEvents"
+-      ],
+-      "Resource": [
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*",
+-        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-init:*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "lambda:InvokeFunction"
+-      ],
+-      "Resource": [
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-init"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
++          "aws:RequestedRegion": "us-east-2",
++          "lambda:FunctionUrlAuthType": "AWS_IAM"
+         }
+       }
+     },
+@@ -125,6 +123,7 @@
+       ],
+       "Condition": {
+         "StringEquals": {
++          "aws:RequestedRegion": "us-east-2",
+           "lambda:FunctionUrlAuthType": "AWS_IAM"
+         }
+       }
+@@ -139,24 +138,11 @@
+         "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+       ],
+       "Condition": {
++        "StringEquals": {
++          "aws:RequestedRegion": "us-east-2"
++        },
+         "Bool": {
+           "lambda:InvokedViaFunctionUrl": "true"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "lambda:CreateFunctionUrlConfig"
+-      ],
+-      "Resource": [
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+-        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "lambda:FunctionUrlAuthType": "AWS_IAM"
+         }
+       }
+     }
+--- prior-review/developer-infrastructure-policy.review.json
++++ administrator-split/developer-infrastructure-policy.review.json
+@@ -4,217 +4,12 @@
+     {
+       "Effect": "Allow",
+       "Action": [
+-        "rds:DescribeDBEngineVersions",
+-        "rds:DescribeOrderableDBInstanceOptions",
+-        "rds:DescribeDBClusters",
+-        "rds:DescribeDBInstances",
+-        "rds:DescribeDBSubnetGroups",
+-        "ec2:DescribeVpcs",
+-        "ec2:DescribeVpcAttribute",
+-        "ec2:DescribeSubnets",
+-        "ec2:DescribeSecurityGroups",
+-        "ec2:DescribeRouteTables",
+-        "ec2:DescribeNetworkAcls",
+-        "ec2:DescribeVpcEndpoints",
+-        "ec2:DescribeNetworkInterfaces",
+-        "ec2:DescribeAvailabilityZones"
+-      ],
+-      "Resource": "*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "cloudformation:CreateStack",
+-        "cloudformation:DescribeStacks",
+-        "cloudformation:DescribeStackEvents",
+-        "cloudformation:DescribeStackResources",
+-        "cloudformation:GetTemplate"
+-      ],
+-      "Resource": [
+-        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-infra/*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+         "cloudformation:DescribeStacks"
+       ],
+       "Resource": [
+-        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-foundation/*"
++        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-foundation/*",
++        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-infra/*"
+       ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:CreateDBCluster",
+-        "rds:CreateDBInstance",
+-        "rds:CreateDBSubnetGroup",
+-        "rds:AddTagsToResource"
+-      ],
+-      "Resource": [
+-        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+-        "arn:aws:rds:us-east-2:803964124311:db:tcss562-sync-writer",
+-        "arn:aws:rds:us-east-2:803964124311:subgrp:tcss562-sync-db-subnets"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:CreateSecurityGroup"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:security-group/*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "aws:RequestTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:CreateSecurityGroup"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:vpc/vpc-064db30f86f55ef36",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:CreateVpcEndpoint"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:vpc-endpoint/*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "aws:RequestTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:CreateVpcEndpoint"
+-      ],
+-      "Resource": [
+-        "arn:aws:ec2:us-east-2:803964124311:vpc/vpc-064db30f86f55ef36",
+-        "arn:aws:ec2:us-east-2:803964124311:security-group/*",
+-        "arn:aws:ec2:us-east-2:803964124311:subnet/subnet-0e2f2a32aa80c0f5f",
+-        "arn:aws:ec2:us-east-2:803964124311:subnet/subnet-0bc4a5d74fc15d7c9",
+-        "arn:aws:ec2:us-east-2:803964124311:subnet/subnet-044ed71eff5575d0b"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:CreateTags"
+-      ],
+-      "Resource": [
+-        "arn:aws:ec2:us-east-2:803964124311:security-group/*",
+-        "arn:aws:ec2:us-east-2:803964124311:vpc-endpoint/*"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "ec2:CreateAction": [
+-            "CreateSecurityGroup",
+-            "CreateVpcEndpoint"
+-          ],
+-          "aws:RequestTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "ec2:AuthorizeSecurityGroupIngress",
+-        "ec2:AuthorizeSecurityGroupEgress",
+-        "ec2:RevokeSecurityGroupEgress"
+-      ],
+-      "Resource": "arn:aws:ec2:us-east-2:803964124311:security-group/*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2",
+-          "ec2:ResourceTag/Project": "tcss562-sync"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "rds:ListTagsForResource"
+-      ],
+-      "Resource": [
+-        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+-        "arn:aws:rds:us-east-2:803964124311:db:tcss562-sync-writer",
+-        "arn:aws:rds:us-east-2:803964124311:subgrp:tcss562-sync-db-subnets"
+-      ],
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "secretsmanager:CreateSecret",
+-        "secretsmanager:TagResource"
+-      ],
+-      "Resource": "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!cluster-*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "secretsmanager:GetRandomPassword"
+-      ],
+-      "Resource": "*",
+-      "Condition": {
+-        "StringEquals": {
+-          "aws:RequestedRegion": "us-east-2"
+-        }
+-      }
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": [
+-        "kms:DescribeKey"
+-      ],
+-      "Resource": "arn:aws:kms:us-east-2:803964124311:key/*",
+       "Condition": {
+         "StringEquals": {
+           "aws:RequestedRegion": "us-east-2"

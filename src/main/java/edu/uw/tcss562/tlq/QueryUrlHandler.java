@@ -20,16 +20,34 @@ public final class QueryUrlHandler implements RequestHandler<Map<String, Object>
     }
     private final QueryExecutor executor;
     private final ObjectMapper mapper = new ObjectMapper();
+    private final boolean roundMode;
 
     public QueryUrlHandler() {
-        this(request -> {
-            var factory = MysqlConnectionFactory.fromEnvironment(System.getenv());
-            return new JdbcQueryService(factory, factory.table()).query(request);
-        });
+        this(defaultExecutor(), true);
     }
-    QueryUrlHandler(QueryExecutor executor) { this.executor = executor; }
+
+    private static QueryExecutor defaultExecutor() {
+        var factories = MysqlConnectionFactory.environmentSupplier();
+        return request -> {
+            var factory = factories.get();
+            factory.requireRoundRole("query");
+            if (!factory.isProjectRoundTarget()) throw new IllegalStateException("Round table mismatch");
+            var group = request.groupBy().isEmpty() ? RoundQueryService.Group.OVERALL
+                : request.groupBy().getFirst() == QueryRequest.Dimension.STATE ? RoundQueryService.Group.STATE
+                : RoundQueryService.Group.HOSPITAL;
+            return new RoundQueryService(factory).query(group);
+        };
+    }
+    QueryUrlHandler(QueryExecutor executor) { this(executor, false); }
+    QueryUrlHandler(QueryExecutor executor, boolean roundMode) { this.executor = executor; this.roundMode = roundMode; }
 
     @Override public Map<String, Object> handleRequest(Map<String, Object> event, Context context) {
+        long entryEpochMs = System.currentTimeMillis();
+        long startNs = System.nanoTime();
+        return HandlerTiming.measure("query", event, entryEpochMs, startNs, MAX_RESPONSE_BYTES, () -> processRequest(event, context));
+    }
+
+    private Map<String, Object> processRequest(Map<String, Object> event, Context context) {
         try {
             var request = mapper.valueToTree(event);
             if (request == null || !request.isObject()) return error(400, "INVALID_EVENT");
@@ -71,8 +89,13 @@ public final class QueryUrlHandler implements RequestHandler<Map<String, Object>
             QueryRequest query;
             try { query = QueryRequest.parse(run, json); }
             catch (IllegalArgumentException exception) { return error(400, "INVALID_QUERY"); }
+            if (roundMode && (query.state() != null || query.year() != null
+                    || !query.metrics().equals(java.util.Set.of(QueryRequest.Metric.COUNT, QueryRequest.Metric.SUM))
+                    || query.groupBy().size() > 1 || query.groupBy().contains(QueryRequest.Dimension.YEAR))) {
+                return error(400, "INVALID_QUERY");
+            }
             var results = executor.query(query);
-            var response = response(200, Map.of("runId", run, "rulesVersion", QueryRules.VERSION, "results", results));
+            var response = response(200, Map.of("runId", run, "rulesVersion", roundMode ? "teammate-payment-aggregates-v1" : QueryRules.VERSION, "results", results));
             if (mapper.writeValueAsBytes(response).length > MAX_RESPONSE_BYTES) return error(413, "RESPONSE_TOO_LARGE");
             return response;
         } catch (JdbcQueryService.QueryFailure failure) {

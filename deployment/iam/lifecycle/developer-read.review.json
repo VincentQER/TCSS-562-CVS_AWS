@@ -1,0 +1,145 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OhioInventoryAndTemplateValidation",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBEngineVersions",
+        "rds:DescribeOrderableDBInstanceOptions",
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSubnets",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeRouteTables",
+        "ec2:DescribeNetworkAcls",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeAvailabilityZones",
+        "lambda:GetAccountSettings",
+        "cloudformation:ValidateTemplate"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectStacks",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:DescribeStacks",
+        "cloudformation:DescribeStackEvents",
+        "cloudformation:DescribeStackResources",
+        "cloudformation:GetTemplate"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-foundation/*",
+        "arn:aws:cloudformation:us-east-2:803964124311:stack/tcss562-sync-infra/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "SelectedVpc",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVpcAttribute",
+        "ec2:GetSecurityGroupsForVpc"
+      ],
+      "Resource": "arn:aws:ec2:us-east-2:803964124311:vpc/vpc-064db30f86f55ef36",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectCluster",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBClusters"
+      ],
+      "Resource": "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectWriter",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBInstances"
+      ],
+      "Resource": "arn:aws:rds:us-east-2:803964124311:db:tcss562-sync-writer",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectSubnetGroup",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBSubnetGroups"
+      ],
+      "Resource": "arn:aws:rds:us-east-2:803964124311:subgrp:tcss562-sync-db-subnets",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectSnapshotInventory",
+      "Effect": "Allow",
+      "Action": [
+        "rds:DescribeDBClusterSnapshots"
+      ],
+      "Resource": [
+        "arn:aws:rds:us-east-2:803964124311:cluster:tcss562-sync-aurora",
+        "arn:aws:rds:us-east-2:803964124311:cluster-snapshot:tcss562-sync-*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ProjectExecutionRoleMetadata",
+      "Effect": "Allow",
+      "Action": [
+        "iam:GetRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+        "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+      ]
+    },
+    {
+      "Sid": "ApplicationSecretMetadataOnly",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:DescribeSecret"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/load-uAT5Wu",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/query-j7vk3K"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    }
+  ]
+}

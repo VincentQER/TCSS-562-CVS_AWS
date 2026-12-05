@@ -1,0 +1,172 @@
+{
+  "status": "LOCAL_CODE_IMPLEMENTED_BUILT_AND_VALIDATED_NOT_DEPLOYED",
+  "authorization": "NO_CLOUD_WRITES_NO_START_NO_PREPARE_NO_DATA_TESTS",
+  "aws": {
+    "profile": "tcss562-dev",
+    "account": "803964124311",
+    "identityArn": "arn:aws:iam::803964124311:user/tlq-dev",
+    "region": "us-east-2"
+  },
+  "joeProvided": {
+    "product": "RDS for MySQL Community",
+    "engine": "mysql",
+    "engineVersion": "8.4.11",
+    "instanceClass": "db.m7g.xlarge",
+    "vcpu": 4,
+    "memoryGiB": 16,
+    "multiAz": false,
+    "storageType": "gp3",
+    "allocatedStorageGiB": 20,
+    "region": "us-east-2",
+    "iops": 3000,
+    "storageThroughputMiBps": 125,
+    "additionalPerformancePurchase": false
+  },
+  "proposedIsolatedTarget": {
+    "dbInstanceIdentifier": "tcss562-sync-rds-mysql",
+    "database": "tcss562_sync_rds_v1",
+    "parameterGroupFamily": "mysql8.4",
+    "endpoint": null,
+    "dbSubnetGroup": null,
+    "vpcId": null,
+    "securityGroupId": null,
+    "parameterGroupName": null,
+    "secretArns": {
+      "prepare": null,
+      "load": null,
+      "query": null
+    },
+    "accounts": {
+      "prepare": "tlq_prepare_rds",
+      "load": "tlq_load_rds",
+      "query": "tlq_query_rds"
+    },
+    "allocatedStorageGiB": 20
+  },
+  "preserve": {
+    "batchSize": 200,
+    "serial": true,
+    "loadRetry": false,
+    "preparePerAuthorizedRound": 1,
+    "duplicates": true,
+    "sqlSource": "src/main/resources/aurora/payment_aggregates.sql",
+    "timing": "CUSTOM_HANDLER_UTC_EPOCH_MS_AND_MONOTONIC_NOT_SAAF"
+  },
+  "preImplementationGates": [
+    "Resource names/endpoint/Secret ARNs populated after separately authorized creation",
+    "Business-result settings explicitly agreed; defaults recorded locally; own secure connections verified; approved evidence file required",
+    "Lambda code-update denial and configuration/Secret permissions resolved administratively",
+    "Explicit creation/deployment/single-round authorization"
+  ],
+  "targetStorage": {
+    "storageType": "gp3",
+    "targetAllocatedStorageGiB": 20,
+    "supportedMinGiB": 20,
+    "includedBaselineIops": 3000,
+    "includedBaselineThroughputMiBps": 125,
+    "additionalPerformanceProvisioningAt20GiB": false,
+    "capacityIncreaseAuthorized": false,
+    "note": "Joe confirmed 20 GiB gp3 with included 3000 IOPS / 125 MiB/s and no extra performance. Closed teammate-confirmation item; future local metadata checks remain deployment acceptance only.",
+    "joeAgreedTarget": true,
+    "joeConfirmationReceived": true
+  },
+  "joeAgreedTarget": true,
+  "joePending": {
+    "character_set_server": null,
+    "collation_server": null,
+    "database_charset": null,
+    "database_collation": null,
+    "table_and_column_charsets_collations": null,
+    "global_sql_mode": null,
+    "session_sql_mode": null,
+    "default_storage_engine": null
+  },
+  "defaultAndRecord": {
+    "global_time_zone": null,
+    "session_time_zone": null,
+    "system_time_zone": null,
+    "lower_case_table_names": null,
+    "parameter_group_name": null,
+    "parameter_group_overrides": null,
+    "innodb_dedicated_server": null,
+    "innodb_buffer_pool_size": null,
+    "innodb_redo_log_capacity": null,
+    "innodb_flush_log_at_trx_commit": null,
+    "sync_binlog": null,
+    "transaction_isolation": null,
+    "max_connections": null,
+    "max_allowed_packet": null,
+    "binlog_format": null,
+    "backup_retention": null,
+    "availability_zone": null,
+    "monitoring_configuration": null
+  },
+  "independentConnectionSettings": {
+    "require_secure_transport": null,
+    "tls_version": null,
+    "account_authentication_plugin": null,
+    "ca_certificate_identifier": null,
+    "public_access": null
+  },
+  "storageAutoscalingDecision": {
+    "beyond20GiBAllowed": false,
+    "note": "Keep the agreed fixed 20 GiB target. Verify actual deployment metadata after creation, not another Joe confirmation."
+  },
+  "postCreationStorageAcceptance": {
+    "status": "PENDING_RESOURCE_CREATION_NOT_TEAMMATE_CONFIRMATION",
+    "expected": {
+      "storageType": "gp3",
+      "allocatedStorageGiB": 20,
+      "iops": 3000,
+      "throughputMiBps": 125
+    },
+    "observed": null
+  },
+  "joeJdbcTemplate": {
+    "source": "User-provided Joe JDBC template; configuration declaration, not observed runtime evidence",
+    "template": "jdbc:mysql://%s:%d/%s?useSSL=true&requireSSL=true&serverTimezone=UTC&rewriteBatchedStatements=true",
+    "declaredProperties": {
+      "useSSL": true,
+      "requireSSL": true,
+      "serverTimezone": "UTC",
+      "rewriteBatchedStatements": true
+    },
+    "effectiveRuntimeVerified": false,
+    "doesNotEstablish": [
+      "server/global/session time_zone actual values",
+      "connection/server/database/table/column charset and collation",
+      "global and actual JDBC session SQL mode",
+      "effective batch rewrite behavior",
+      "certificate-chain or hostname verification"
+    ],
+    "localTlsRequirement": "Retain VERIFY_IDENTITY, certificate-chain and hostname verification with independently validated local truststore; do not copy legacy TLS flags as a downgrade",
+    "pendingBusinessSemanticsUnchanged": true
+  },
+  "joeDdlEvidence": {
+    "reference": "joe-payments_raw-20261126.REFERENCE.sql",
+    "comparison": "JOE_DDL_COMPARISON.md",
+    "reportedCollation": "utf8mb4_0900_ai_ci",
+    "collationScope": "Not established by observed schema/table/column metadata",
+    "effectiveRuntimeVerified": false,
+    "engineDeclaredInDdl": false,
+    "charsetDeclaredInDdl": false,
+    "collationDeclaredInDdl": false,
+    "uuidGeneration": "UNKNOWN",
+    "duplicateRetentionVerified": false,
+    "sqlMode": "UNKNOWN",
+    "localSchemaChanged": false
+  },
+  "joeSourceEvidence": {
+    "repository": "passakornsdev/tlq-pipeline-with-aws",
+    "commit": "98fa19f6891160155fa57fccaa1cfbedf714d2a3",
+    "gitBlobVerifiedFiles": 8,
+    "sourceUuidQuestionClosed": true,
+    "sqsUuid": "Random per extracted input occurrence; carried through message and upserted",
+    "s3PaymentInsert": "Plain INSERT, no record_uuid",
+    "runtimeGroupIndexes": false,
+    "standaloneSqlGroupIndexes": true,
+    "actualDeploymentVerified": false,
+    "immediateIndexProposal": "Keep existing validated indexes for functional 1K; disclose not matched formal benchmark",
+    "localRuntimeChanged": false
+  }
+}

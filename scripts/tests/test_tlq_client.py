@@ -16,6 +16,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 import threading
 import types
 import unittest
@@ -39,6 +40,8 @@ def schema():
 
 @contextlib.contextmanager
 def server(mode, directory):
+    round_mode = mode.startswith("round-")
+    mode = mode.removeprefix("round-")
     state = {"calls": [], "loaded": [], "transformResponses": [], "runIds": []}
     headers, fields = schema()
 
@@ -51,6 +54,20 @@ def server(mode, directory):
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(data)))
+            if round_mode and mode != "legacy-timing":
+                entry = self.entry_ms
+                self.send_header("x-tlq-timing-version", "1")
+                self.send_header("x-tlq-handler-entry-epoch-ms", str(entry))
+                self.send_header("x-tlq-handler-processing-ms", "1.25")
+                if self.path in ("/transform", "/load"):
+                    self.send_header("x-tlq-run-id", self.headers.get("x-tlq-run-id", ""))
+                    self.send_header("x-tlq-batch-id", self.headers.get("x-tlq-batch-id", ""))
+                if self.path == "/transform":
+                    self.send_header("x-tlq-transform-completed-epoch-ms", str(time.time_ns() // 1000000))
+                if self.path == "/load" and self.headers.get("x-tlq-transform-completed-epoch-ms"):
+                    t1 = self.headers["x-tlq-transform-completed-epoch-ms"]
+                    self.send_header("x-tlq-transform-completed-epoch-ms", t1)
+                    self.send_header("x-tlq-handoff-latency-ms", str(entry - int(t1)))
             for key, value in extra.items():
                 self.send_header(key, value)
             self.end_headers()
@@ -58,6 +75,7 @@ def server(mode, directory):
             return data
 
         def do_POST(self):
+            self.entry_ms = time.time_ns() // 1000000
             payload = self.rfile.read(int(self.headers["Content-Length"]))
             run_id = self.headers.get("X-TLQ-Run-Id")
             state["calls"].append(self.path)
@@ -84,6 +102,9 @@ def server(mode, directory):
                 if mode == "load-redirect":
                     self.respond(307, {}, Location=f"http://127.0.0.1:{self.server.server_port}/redirect-target"); return
                 records = json.loads(payload)
+                if round_mode:
+                    source_key = base64.b64decode(self.headers.get("X-TLQ-Source-Object-Key-Base64", "")).decode("utf-8")
+                    state.setdefault("sources", []).append(source_key)
                 if payload != state["transformResponses"][-1]:
                     self.respond(400, {"error": "BODY_WAS_NOT_FORWARDED_EXACTLY"}); return
                 state["loaded"].extend(records)
@@ -98,6 +119,27 @@ def server(mode, directory):
                 state["query"] = json.loads(payload)
                 if mode == "query-error":
                     self.respond(422, {"error": "INVALID_AMOUNT"}); return
+                if round_mode:
+                    from decimal import Decimal, ROUND_HALF_UP
+                    query = json.loads(payload)
+                    dimension = {"state": "recipientState", "hospital": "teachingHospitalName"}
+                    groups = query.get("groupBy", [])
+                    key = dimension[groups[0]] if groups else None
+                    aggregate = {} if key else {None: [0, Decimal("0.00")]}
+                    for record in state["loaded"]:
+                        label = record[key] if key else None
+                        item = aggregate.setdefault(label, [0, Decimal("0.00")])
+                        item[0] += 1
+                        raw = record["totalAmountOfPaymentUsdollars"].strip(" ")
+                        if re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", raw):
+                            item[1] += Decimal(raw).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                    rows = []
+                    for label, (count, amount) in aggregate.items():
+                        row = {"record_count": count, "total_amount": str(amount)}
+                        if key: row[key] = label
+                        rows.append(row)
+                    self.respond(200, {"runId": run_id, "rulesVersion": "teammate-payment-aggregates-v1", "results": rows})
+                    return
                 self.respond(200, {"runId": "wrong-run" if mode == "query-run" else run_id,
                                    "rulesVersion": "local-test", "results": [{"count": len(state["loaded"]) - (1 if mode == "query-count" else 0)}]})
             else:

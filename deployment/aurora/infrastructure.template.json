@@ -1,0 +1,325 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Private single-writer Aurora Standard and Secrets Manager private endpoint. No IAM writes.",
+  "Parameters": {
+    "EngineVersion": {
+      "Type": "String",
+      "MinLength": 1,
+      "AllowedPattern": "[0-9.]+\\.mysql_aurora\\.[0-9.]+"
+    },
+    "VpcId": {
+      "Type": "AWS::EC2::VPC::Id"
+    },
+    "SubnetIds": {
+      "Type": "List<AWS::EC2::Subnet::Id>"
+    },
+    "BackupRetentionDays": {
+      "Type": "Number",
+      "MinValue": 1,
+      "MaxValue": 35
+    },
+    "LoadSecretArn": {
+      "Type": "String"
+    },
+    "QuerySecretArn": {
+      "Type": "String"
+    }
+  },
+  "Resources": {
+    "AppGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "GroupDescription": "tcss562-sync AppGroup",
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 1,
+            "ToPort": 1,
+            "CidrIp": "127.0.0.1/32"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      }
+    },
+    "DatabaseGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "GroupDescription": "tcss562-sync DatabaseGroup",
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 1,
+            "ToPort": 1,
+            "CidrIp": "127.0.0.1/32"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      }
+    },
+    "EndpointGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "GroupDescription": "tcss562-sync EndpointGroup",
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 1,
+            "ToPort": 1,
+            "CidrIp": "127.0.0.1/32"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      }
+    },
+    "DatabaseIngress": {
+      "Type": "AWS::EC2::SecurityGroupIngress",
+      "Properties": {
+        "GroupId": {
+          "Ref": "DatabaseGroup"
+        },
+        "IpProtocol": "tcp",
+        "FromPort": 3306,
+        "ToPort": 3306,
+        "SourceSecurityGroupId": {
+          "Ref": "AppGroup"
+        }
+      }
+    },
+    "DatabaseIngressOutbound": {
+      "Type": "AWS::EC2::SecurityGroupEgress",
+      "Properties": {
+        "GroupId": {
+          "Ref": "AppGroup"
+        },
+        "IpProtocol": "tcp",
+        "FromPort": 3306,
+        "ToPort": 3306,
+        "DestinationSecurityGroupId": {
+          "Ref": "DatabaseGroup"
+        }
+      }
+    },
+    "EndpointIngress": {
+      "Type": "AWS::EC2::SecurityGroupIngress",
+      "Properties": {
+        "GroupId": {
+          "Ref": "EndpointGroup"
+        },
+        "IpProtocol": "tcp",
+        "FromPort": 443,
+        "ToPort": 443,
+        "SourceSecurityGroupId": {
+          "Ref": "AppGroup"
+        }
+      }
+    },
+    "EndpointIngressOutbound": {
+      "Type": "AWS::EC2::SecurityGroupEgress",
+      "Properties": {
+        "GroupId": {
+          "Ref": "AppGroup"
+        },
+        "IpProtocol": "tcp",
+        "FromPort": 443,
+        "ToPort": 443,
+        "DestinationSecurityGroupId": {
+          "Ref": "EndpointGroup"
+        }
+      }
+    },
+    "SecretsEndpoint": {
+      "Type": "AWS::EC2::VPCEndpoint",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "VpcEndpointType": "Interface",
+        "ServiceName": "com.amazonaws.us-east-2.secretsmanager",
+        "SubnetIds": {
+          "Ref": "SubnetIds"
+        },
+        "SecurityGroupIds": [
+          {
+            "Ref": "EndpointGroup"
+          }
+        ],
+        "PrivateDnsEnabled": true,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "secretsmanager:GetSecretValue",
+              "Resource": [
+                {
+                  "Ref": "LoadSecretArn"
+                },
+                {
+                  "Ref": "QuerySecretArn"
+                },
+                "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!cluster-*"
+              ],
+              "Condition": {
+                "ArnEquals": {
+                  "aws:PrincipalArn": [
+                    "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+                    "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+                    "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "SubnetGroup": {
+      "Type": "AWS::RDS::DBSubnetGroup",
+      "Properties": {
+        "DBSubnetGroupName": "tcss562-sync-db-subnets",
+        "DBSubnetGroupDescription": "tcss562-sync reviewed subnets",
+        "SubnetIds": {
+          "Ref": "SubnetIds"
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      }
+    },
+    "Cluster": {
+      "Type": "AWS::RDS::DBCluster",
+      "Properties": {
+        "DBClusterIdentifier": "tcss562-sync-aurora",
+        "Engine": "aurora-mysql",
+        "EngineMode": "provisioned",
+        "EngineVersion": {
+          "Ref": "EngineVersion"
+        },
+        "StorageType": "aurora",
+        "StorageEncrypted": true,
+        "MasterUsername": "tlq_admin",
+        "ManageMasterUserPassword": true,
+        "BackupRetentionPeriod": {
+          "Ref": "BackupRetentionDays"
+        },
+        "DeletionProtection": true,
+        "CopyTagsToSnapshot": true,
+        "DBSubnetGroupName": {
+          "Ref": "SubnetGroup"
+        },
+        "VpcSecurityGroupIds": [
+          {
+            "Ref": "DatabaseGroup"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      },
+      "DeletionPolicy": "Snapshot",
+      "UpdateReplacePolicy": "Snapshot"
+    },
+    "Writer": {
+      "Type": "AWS::RDS::DBInstance",
+      "Properties": {
+        "DBInstanceIdentifier": "tcss562-sync-writer",
+        "DBClusterIdentifier": {
+          "Ref": "Cluster"
+        },
+        "Engine": "aurora-mysql",
+        "DBInstanceClass": "db.t4g.large",
+        "PubliclyAccessible": false,
+        "AutoMinorVersionUpgrade": false,
+        "DBSubnetGroupName": {
+          "Ref": "SubnetGroup"
+        },
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "tcss562-sync"
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "Host": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Cluster",
+          "Endpoint.Address"
+        ]
+      }
+    },
+    "MasterSecretArn": {
+      "Value": {
+        "Fn::GetAtt": [
+          "Cluster",
+          "MasterUserSecret.SecretArn"
+        ]
+      }
+    },
+    "AppGroupId": {
+      "Value": {
+        "Ref": "AppGroup"
+      }
+    },
+    "EndpointId": {
+      "Value": {
+        "Ref": "SecretsEndpoint"
+      }
+    },
+    "DatabaseGroupId": {
+      "Value": {
+        "Ref": "DatabaseGroup"
+      }
+    },
+    "ClusterId": {
+      "Value": {
+        "Ref": "Cluster"
+      }
+    },
+    "WriterId": {
+      "Value": {
+        "Ref": "Writer"
+      }
+    }
+  }
+}

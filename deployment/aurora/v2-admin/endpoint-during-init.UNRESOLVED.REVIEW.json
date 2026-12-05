@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Condition": {
+        "ArnEquals": {
+          "aws:PrincipalArn": [
+            "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+            "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+            "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+          ]
+        }
+      },
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/load-uAT5Wu",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/query-j7vk3K",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!cluster-*"
+      ],
+      "Effect": "Allow",
+      "Principal": "*"
+    },
+    {
+      "Sid": "AllowV2PrepareOwnSecretOnly",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/prepare-v2-V7HIoO",
+      "Condition": {
+        "ArnEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::803964124311:role/tcss562-sync-prepare-round-role"
+        }
+      }
+    },
+    {
+      "Sid": "AllowV2InitPrepareSecretTemporarily",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/prepare-v2-V7HIoO",
+      "Condition": {
+        "ArnEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+        }
+      }
+    }
+  ]
+}

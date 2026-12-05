@@ -1,0 +1,129 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "OnlyOwnLogStreams",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-rds-admin-once:log-stream:*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "LambdaVpcServiceEni",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:CreateNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSubnets",
+        "ec2:DeleteNetworkInterface",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "DenyHelperCodeEniAdministration",
+      "Effect": "Deny",
+      "Action": [
+        "ec2:CreateNetworkInterface",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DescribeSubnets",
+        "ec2:DeleteNetworkInterface",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "ArnEquals": {
+          "lambda:SourceFunctionArn": "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-rds-admin-once"
+        }
+      }
+    },
+    {
+      "Sid": "ExactNewRdsMasterRead",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!db-ada3daf6-328b-43e2-a2d2-57554f59cec8-iqHI2M",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "DescribeOnlyNewAppNames",
+      "Effect": "Allow",
+      "Action": "secretsmanager:DescribeSecret",
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ReadOnlyThisAttemptAppSecrets",
+      "Effect": "Allow",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-??????"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2",
+          "aws:ResourceTag/InitializationId": "0491946a-c634-4582-beea-20abdbbe6299"
+        }
+      }
+    },
+    {
+      "Sid": "CreateOnlyThreeTaggedAppSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-??????"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2",
+          "aws:RequestTag/Project": "tcss562-sync",
+          "aws:RequestTag/InitializationId": "0491946a-c634-4582-beea-20abdbbe6299"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Project",
+            "InitializationId"
+          ]
+        },
+        "Null": {
+          "aws:TagKeys": "false"
+        }
+      }
+    }
+  ]
+}

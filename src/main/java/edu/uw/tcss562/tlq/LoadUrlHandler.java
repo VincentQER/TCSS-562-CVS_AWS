@@ -18,19 +18,39 @@ public final class LoadUrlHandler implements RequestHandler<Map<String, Object>,
     @FunctionalInterface interface Loader {
         int load(String runId, List<Map<String, String>> records) throws JdbcLoadService.LoadFailure;
     }
+    @FunctionalInterface interface SourceLoader {
+        int load(String runId, String source, List<Map<String, String>> records) throws JdbcLoadService.LoadFailure;
+    }
     private final ObjectMapper mapper = new ObjectMapper();
-    private final Loader loader;
+    private final SourceLoader loader;
+    private final boolean requiresSource;
 
     public LoadUrlHandler() {
-        this((runId, rows) -> {
-            var factory = MysqlConnectionFactory.fromEnvironment(System.getenv());
-            return new JdbcLoadService(factory, factory.table()).load(runId, rows);
-        });
+        this(defaultLoader(), true);
     }
 
-    LoadUrlHandler(Loader loader) { this.loader = loader; }
+    private static SourceLoader defaultLoader() {
+        var factories = MysqlConnectionFactory.environmentSupplier();
+        return (runId, source, rows) -> {
+            var factory = factories.get();
+            factory.requireRoundRole("load");
+            if (!factory.isProjectRoundTarget()) throw new IllegalStateException("Round table mismatch");
+            return new JdbcLoadService(factory, factory.table(), true).load(runId, source, rows);
+        };
+    }
+
+    LoadUrlHandler(Loader loader) { this((run, source, rows) -> loader.load(run, rows), false); }
+    LoadUrlHandler(SourceLoader loader, boolean requiresSource) {
+        this.loader = loader; this.requiresSource = requiresSource;
+    }
 
     @Override public Map<String, Object> handleRequest(Map<String, Object> event, Context context) {
+        long entryEpochMs = System.currentTimeMillis();
+        long startNs = System.nanoTime();
+        return HandlerTiming.measure("load", event, entryEpochMs, startNs, 0, () -> processRequest(event, context));
+    }
+
+    private Map<String, Object> processRequest(Map<String, Object> event, Context context) {
         try {
             var request = mapper.valueToTree(event);
             if (request == null || !request.isObject()) return error(400, "INVALID_EVENT", "Invalid HTTP event");
@@ -43,11 +63,21 @@ public final class LoadUrlHandler implements RequestHandler<Map<String, Object>,
             }
             String type = "";
             String runId = null;
+            String source = null;
             var headers = request.path("headers").fields();
             while (headers.hasNext()) {
                 var header = headers.next();
                 if ("content-type".equalsIgnoreCase(header.getKey())) type = header.getValue().asText("");
                 if ("x-tlq-run-id".equalsIgnoreCase(header.getKey()) && header.getValue().isTextual()) runId = header.getValue().textValue();
+                if ("x-tlq-source-object-key-base64".equalsIgnoreCase(header.getKey()) && header.getValue().isTextual()) {
+                    try {
+                        source = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                            .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(
+                                Base64.getDecoder().decode(header.getValue().textValue()))).toString();
+                    } catch (IllegalArgumentException | CharacterCodingException failure) {
+                        return error(400, "INVALID_SOURCE_OBJECT_KEY", "Source object key must be Base64 UTF-8");
+                    }
+                }
             }
             String[] media = type.split(";", -1);
             if (!"application/json".equalsIgnoreCase(media[0].trim())) return error(415, "UNSUPPORTED_MEDIA_TYPE", "Use application/json with UTF-8 encoding");
@@ -59,6 +89,9 @@ public final class LoadUrlHandler implements RequestHandler<Map<String, Object>,
                 }
             }
             if (runId == null || runId.isBlank()) return error(400, "MISSING_RUN_ID", "X-TLQ-Run-Id is required");
+            if (requiresSource && (source == null || source.isBlank() || source.length() > 1024)) {
+                return error(400, "INVALID_SOURCE_OBJECT_KEY", "X-TLQ-Source-Object-Key-Base64 is required and must fit VARCHAR(1024)");
+            }
             var body = request.path("body");
             var encoded = request.path("isBase64Encoded");
             if (!body.isTextual() || (!encoded.isMissingNode() && !encoded.isBoolean())) return error(400, "INVALID_EVENT", "Invalid body or encoding flag");
@@ -78,7 +111,7 @@ public final class LoadUrlHandler implements RequestHandler<Map<String, Object>,
             List<Map<String, String>> rows;
             try { rows = LoadPayload.parse(json); }
             catch (IllegalArgumentException exception) { return error(400, "INVALID_RECORDS", "Expected an array of exactly 75 string fields per record"); }
-            int committed = loader.load(runId, rows);
+            int committed = loader.load(runId, source, rows);
             return response(200, Map.of("committedRecords", committed));
         } catch (JdbcLoadService.LoadFailure failure) {
             return error(500, failure.outcome() == JdbcLoadService.Outcome.UNKNOWN ? "COMMIT_OUTCOME_UNKNOWN" : "LOAD_NOT_COMMITTED",

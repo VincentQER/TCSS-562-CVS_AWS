@@ -75,7 +75,9 @@ final class LocalHandlerHttpAdapter implements AutoCloseable {
                         ? Base64.getDecoder().decode(responseText) : responseText.getBytes(StandardCharsets.UTF_8);
                     if (response.get("headers") instanceof Map<?, ?> values) {
                         Map<String, Object> safe = new LinkedHashMap<>();
-                        for (String name : List.of("content-type", "allow")) if (values.containsKey(name)) safe.put(name, values.get(name));
+                        for (String name : List.of("content-type", "allow", "x-tlq-timing-version", "x-tlq-handler-entry-epoch-ms",
+                            "x-tlq-handler-processing-ms", "x-tlq-run-id", "x-tlq-batch-id",
+                            "x-tlq-transform-completed-epoch-ms", "x-tlq-handoff-latency-ms")) if (values.containsKey(name)) safe.put(name, values.get(name));
                         responseHeaders = safe;
                     }
                 }

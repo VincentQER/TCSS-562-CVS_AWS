@@ -1,54 +1,55 @@
-# Bash 客户端同步编排（本地 HTTP 验证，不代表云端全流程）
+# Bash Client-Synchronous Orchestration
 
-入口：`scripts/tlq-sync.sh`；标准库 Python 辅助程序：`scripts/tlq_client.py`。
-Bash 控制顺序，复用现有 Java BatchMain 解析 CSV 记录并分批，Python 负责 HTTP、内存 SigV4 和结构化指标。
-本次没有调用 AWS、连接数据库或部署。Load/Query 云端接口尚未部署；不能将本地 HTTP 测试视为云端完整 TLQ 已验证。
+Local HTTP validation is not cloud end-to-end validation.
+Entry point: `scripts/tlq-sync.sh`; Python standard-library helper: `scripts/tlq_client.py`.
+Bash controls sequence, Java BatchMain parses/batches logical CSV records, and Python handles HTTP, in-memory SigV4, and structured metrics.
+This preparation did not call AWS/connect a real database/deploy. Cloud Load/Query are not deployed.
 
-## 执行约定
+## Execution contract
 
-1. 每轮自动创建独立 UTC+UUID run_id 和新输出目录，不覆盖上轮数据，不提供续跑/重用 run_id。
-2. 按逻辑 CSV 记录分批，默认最多 200 条，每批包含完整表头。复用 BatchMain，还逐条核对分批结果与原源文件顺序、数量。
-3. 每批按顺序 POST CSV 到 Transform，保存响应 JSON，核对条数及与本地转换结果的全部字段一致后，原字节转发给 Load。
-4. Transform 与 Load 均必须 HTTP 200；Load 响应必须有整数 committedRecords，且等于该批记录数。
-5. 所有批次 Load 确认成功后才发送 Query；Bash 顺序控制之外，辅助程序再次核对清单及每批 Load 成功指标。
-6. 任一步失败立即停止，禁用 HTTP 自动重定向，不自动重试任何 HTTP POST，尤其不重试 Load。
-7. Load 请求已发送后的超时、断连、非 200、坏响应或提交数不符均保守标记 UNKNOWN_STOP_RUN；不宣称已回滚，不自动重发或继续 Query。
-8. Query 必须返回相同 runId 和 results 数组。核对请求指标字段；不带过滤且请求 count 时，所有分组 count 总和必须等于源记录数。
-9. 200 是初始记录数上限，不是 payload 字节保证。遇到应用/平台超限停止当前轮，调整批大小后开启新轮，不自动修改已运行批次。
+1. Create a fresh UTC+UUID run_id and output directory per run; never overwrite, resume, or reuse an old run_id.
+2. Batch logical CSV records, default 200, keeping full headers; reuse BatchMain and verify original order/counts.
+3. Per batch: POST CSV to Transform, save JSON, verify count/all fields against the local converter, and forward exact response bytes to Load.
+4. Both stages require HTTP 200. Load must return an integer committedRecords equal to the batch size.
+5. Query only after all Load acknowledgements; the helper independently checks the manifest and successful Load metrics, in addition to Bash ordering.
+6. Stop immediately on failure; disable redirects and all automatic HTTP POST retries, especially Load.
+7. After a Load request is sent, timeout, disconnect, non-200, malformed response, or count mismatch becomes UNKNOWN_STOP_RUN. Do not claim rollback, resend, or continue Query.
+8. Query must return matching runId and a results array. Check requested metrics; for unfiltered count requests, grouped counts must sum to the source count.
+9. 200 is a record limit, not a byte guarantee. On a size error, stop and start a new run with adjusted batches, never alter a running batch sequence.
 
 ## Windows Git Bash
 
-需要已有 Bash、Python 3.10+ 标准库和 Java 21；不需要 jq、curl、boto3 或额外 Python 包。
-Java/Python 必须能由 Git Bash 找到；如 PATH 不合适，可选择现有可执行文件：
+Requires existing Bash, Python 3.10+ standard library, and Java 21; no jq/curl/boto3/additional Python packages.
+Java/Python must be discoverable. Select existing executables if PATH requires it:
 
 ```bash
 export TLQ_PYTHON='C:/Python314/python.exe'
 export TLQ_JAVA='C:/Program Files/Eclipse Adoptium/jdk-21.0.13.9-hotspot/bin/java.exe'
 ```
 
-这些不是凭证，不要在命令中添加访问密钥。默认 JAR 为项目 target/client-sync-tlq.jar；先按现有说明运行 mvn clean package。
-脚本通过 cygpath 规范化文件路径，支持空格路径；.gitattributes 要求 .sh 使用 LF。
-辅助程序生成的分批 TSV 也强制 LF，避免原生 Python CRLF 被 Bash 当作文件名的一部分。
-无需 chmod，可通过 `bash scripts/tlq-sync.sh ...` 执行。
+These paths are not credentials. Never add access keys to commands. Default JAR: target/client-sync-tlq.jar; build first using mvn clean package.
+cygpath normalizes filesystem arguments and handles spaces; .gitattributes requires LF for .sh.
+The helper also emits LF batch TSV so Windows Python CRLF is not parsed as part of Bash filenames.
+No chmod is required when invoking `bash scripts/tlq-sync.sh ...`.
 
-## 本地 HTTP 自动测试（现在可运行，无 AWS/真实数据库）
+## Local HTTP automated tests (no AWS/real database)
 
-在项目根目录 Git Bash 执行：
+Run from the repository root:
 
 ```bash
 python -m unittest discover -s scripts/tests -v
 ```
 
-Windows Python 不在 PATH 时可替换为上面 TLQ_PYTHON；测试通过 TLQ_JAVA 选择 Java。
-测试会自动启动 127.0.0.1 临时 HTTP 服务，结束后关闭，不注册系统服务。
-真实执行 Bash、Java 分批和转换；HTTP Load/Query 使用内存测试服务，不接 MySQL。
-输入为 401 条含中文、逗号、双引号、字段内换行和重复行的 75 列 CSV，默认分成 200/200/1。
-成功路径验证每批 Transform→Load 的原字节传递，最后才 Query；另验证可配置批大小和每轮 run_id 不同。
-失败路径包括 Transform HTTP/条数/内容错误，Load HTTP/提交数/提交后断连/307 重定向，Query HTTP/runId/总数错误，以及非回环无认证地址拒绝。
-全部失败用例均要求立即停止、不重试、不提前 Query，并保留失败轮摘要。
-签名与 root 防护使用仅内存生成的虚拟凭证和替身 AWS 命令测试，没有访问 AWS。
+Use TLQ_PYTHON if Python is not on PATH; tests select Java through TLQ_JAVA.
+Tests start/stop a temporary 127.0.0.1 server, not a system service.
+Run real Bash, Java batching/conversion; Load/Query HTTP responses come from an in-memory double, not MySQL.
+The 401-record, 75-column input contains deliberate Chinese UTF-8 values, commas, quotes, embedded newlines, and duplicates; defaults to 200/200/1.
+Success checks exact Transform→Load bytes before final Query, configurable sizes, and distinct run IDs.
+Failure cases: Transform HTTP/count/content; Load HTTP/count/post-commit disconnect/307; Query HTTP/runId/count; non-loopback unsigned URLs.
+Every failure must stop without retries or early Query and preserve a failed summary.
+Signing/root safeguards use synthetic in-memory credentials and stub AWS commands, never AWS.
 
-本地测试服务手动接入格式示意（需已有兼容本地服务，不会自动启动后端或建库）：
+Example connection to an already available compatible local service; no automatic backend startup or schema creation:
 
 ```bash
 bash scripts/tlq-sync.sh \
@@ -60,21 +61,21 @@ bash scripts/tlq-sync.sh \
   --auth none --batch-size 200
 ```
 
-none 模式仅允许 http://127.0.0.1、localhost 或 IPv6 回环；不允许外部地址或混用远程无认证接口。
-默认 auth 为 aws-iam，不会悄悄回退 none。
+none permits only http://127.0.0.1, localhost, or IPv6 loopback, never external unsigned endpoints.
+Default auth is aws-iam, with no silent fallback to none.
 
-## AWS_IAM 配置（仅使用方法，本次不执行）
+## AWS_IAM configuration (instructions only)
 
-支持显式 --profile、--region 和按步骤覆盖的 --transform-region、--load-region、--query-region。
-所有 AWS CLI 调用均显式传 --profile 和 --region；继承的静态密钥、默认 profile、角色环境变量不会作为隐式回退来源。
-每次签名请求都核对 STS 身份不是 root，随后由相同 profile/region 获取带 SessionToken 的临时凭证。
-使用此前真实 Transform 验证的 SigV4 方式（服务 lambda、正文 SHA256、UTC 日期、session token），额外签入 X-TLQ-Run-Id。
-凭证仅在 Python 内存及请求头中使用，不通过 Bash、命令参数、文件、日志或 stdout 传递。
-AWS CLI 原有登录缓存仍由 CLI 自身管理；脚本不导出新的凭证文件，也不自动登录或扩大权限。
-不记录授权头、session token 或完整 AWS CLI/HTTP 异常消息。
-AWS_IAM 地址必须为与签名区域一致的 HTTPS Lambda Function URL；不支持带账号密码、查询参数或片段的 URL。
+Explicit --profile/--region, with --transform-region/--load-region/--query-region overrides.
+Every CLI call passes profile and region. Inherited static keys, default profiles, and role environment settings are not implicit fallbacks.
+For each signed request, verify STS is not root, then obtain temporary credentials including SessionToken from the same profile/region.
+Use the previously validated Transform SigV4 method: lambda service, body SHA256, UTC date, session token; additionally sign X-TLQ-Run-Id.
+Credentials exist only in Python memory and request headers, never Bash, arguments, files, logs, or stdout.
+CLI manages its own existing login cache; the script does not export new credential files, log in automatically, or expand permissions.
+Never record authorization headers, session tokens, or complete CLI/HTTP exceptions.
+AWS_IAM URLs must be HTTPS Lambda Function URLs in the signing region, without userinfo, query strings, or fragments.
 
-未来三个接口均准备好且另行授权后，可用：
+After all endpoints are ready and separately authorized:
 
 ```bash
 bash scripts/tlq-sync.sh \
@@ -84,45 +85,44 @@ bash scripts/tlq-sync.sh \
   --query-file 'query.json' --batch-size 200
 ```
 
-以上示例中的 Load/Query us-east-2 只是可配置示例，不能视为区域/网络/权限已验证；现有开发权限仅覆盖 Transform。
-签名 profile 登录、所有所需调用权限、凭证未过期及网络可达性需未来真实验证，不会回退到 root。
+Load/Query us-east-2 here is a configurable example, not network/permission verification. Historical preparation permissions covered only Transform; later deployment permissions need separate approval.
+Profile login, required invocation permissions, unexpired credentials, and network access require real validation, never root fallback.
 
-## 查询参数与其他配置
+## Query and other settings
 
-query.json 例如：
+Example query.json:
 
 ```json
 {"filters":{"year":"2018"},"groupBy":["state"],"metrics":["count","sum","avg"]}
 ```
 
-省略 --query-file 时，默认无过滤/分组，metrics 为 count、sum、avg；非法字段在 HTTP 之前拒绝。
-需要 count 时客户端记录 matchedRecords；仅请求金额指标时记录 groupCount，不假装知道过滤后的明细记录数。
---output-root 默认 test-output/runs（Git 已忽略）；每轮创建新子目录。
---jar 可选择 JAR；TLQ_JAVA、TLQ_PYTHON 选择程序。--timeout-seconds 默认 60，必须为正整数且不超过 3600。
-所有 HTTP 为单次尝试；即使超时也不在当前轮自动重试。
+Without --query-file, default to no filters/grouping and metrics count/sum/avg; reject invalid fields before HTTP.
+For count requests record matchedRecords; for amount-only requests record groupCount without inventing detail counts.
+--output-root defaults to ignored test-output/runs, with a new subdirectory per run.
+--jar selects the JAR; TLQ_JAVA/TLQ_PYTHON select executables. --timeout-seconds defaults to 60, positive and at most 3600.
+Every HTTP operation has one attempt, even on timeout.
 
-## 每轮输出与耗时含义
+## Per-run output and timing
 
-- run.json：run_id、开始时间、非敏感配置及状态；不保存任何凭证。
-- batches/：每批完整 CSV、既有本地转换 JSON 及 manifest.json。
-- responses/：Transform 原始返回 JSON、Load 确认 JSON、Query 返回 JSON；错误响应也保存（客户端字节预算以内）。
-- query-request.json：本轮查询参数，不含凭证。
-- metrics.jsonl：每步 STARTED / FINISHED 事件，stepId 关联。
-- summary.json：整轮 PASSED/FAILED、退出码、整轮耗时、已确认提交数、成功批次及失败/未完成步骤。
+- run.json: run_id, start, nonsensitive configuration/state, no credentials.
+- batches/: CSV batches, local JSON references, manifest.json.
+- responses/: raw Transform JSON, Load acknowledgements, Query output; error responses within byte budget are retained.
+- query-request.json: query parameters without credentials.
+- metrics.jsonl: STARTED/FINISHED events linked by stepId.
+- summary.json: PASSED/FAILED, exit code, total time, acknowledged commits, successful batches, failed/unfinished steps.
 
-HTTP 步骤记录 httpStatus（无响应为 null）、请求/响应字节数、预期条数、实际条数或 committedRecords；Query 记录分组数及可用的匹配记录数。
-elapsedMs 是辅助程序内该步完整耗时；authElapsedMs 是 STS/临时凭证获取/签名开销；httpElapsedMs 是 HTTP 往返和读响应；validationElapsedMs 是成功后的内容验证。
-失败步骤仍有总 elapsedMs，未走到的子阶段耗时不会伪造为成功值。
-totalElapsedMs 从分配 run 输出目录后计时，包含配置验证、分批、各程序启动、认证、HTTP、验证及 Bash 编排间隔。
-它不是 Lambda Duration，也不包含任何 CloudWatch 查询；比较性能时不能混淆这些口径。
+HTTP metrics include httpStatus (null without response), request/response bytes, expected/actual count or committedRecords; Query includes group count and available matched counts.
+elapsedMs covers the helper's complete step; authElapsedMs is STS/credential/signing overhead; httpElapsedMs covers HTTP round-trip/response read; validationElapsedMs covers successful-content checks.
+Failed steps retain elapsedMs without fabricating unexecuted substage timings.
+totalElapsedMs starts after allocating the run output directory and includes validation, batching, program startup, auth, HTTP, checks, and Bash gaps.
+It is not Lambda Duration and includes no CloudWatch queries. Do not confuse timing scopes.
 
-辅助进程逐请求获取临时凭证并检查身份，故未来 AWS 模式存在认证开销，已单独记录；本地 auth none 的耗时不能当作云端耗时。
-EXIT、INT、TERM 会尽力保存失败摘要。SIGKILL/断电无法保证最终落盘，保留的 RUNNING 或未完成 Load 必须按不完整/提交结果不确定处理，禁止续跑。
-脚本初始化前的参数语法错误、无法启动 Python 或输出目录不可写时，无法保证创建实验报告；会非零退出，不发送请求。
+Per-request credential/identity checks add AWS auth overhead, measured separately; auth none timing is not cloud timing.
+EXIT/INT/TERM make a best-effort failed summary. SIGKILL/power loss cannot guarantee final writes; RUNNING/unfinished Load means incomplete/uncertain and must not resume.
+Argument syntax errors before initialization, unavailable Python, or unwritable output may prevent report creation; exit nonzero without sending requests.
 
-## 本次验证边界
+## Validation boundaries
 
-本地 HTTP 编排、顺序、传递及失败停止通过后，仍不等于 Aurora、云端 Load/Query、IAM 三接口全链路或正式性能/成本实验已验证。
-原本地 MySQL 集成报告继续单独保留。本次不删除数据库数据，不创建资源、不部署、不提交或推送。
-
-需要以实际三个 handler 和真实 MySQL 运行整条链路时，使用单独的 [本地真实完整链路入口](LOCAL_REAL_CHAIN.md)，由用户隐藏输入密码后启动，不能用本页内存替身结果替代。
+Passing local HTTP ordering/forwarding/fail-stop tests does not validate Aurora, cloud Load/Query, complete IAM flow, or formal performance/cost experiments.
+Keep real MySQL integration reports separate. This preparation deleted no data, created/deployed nothing, and made no commit/push.
+For actual handlers and MySQL, use the separate [real local chain entry point](LOCAL_REAL_CHAIN.md), started after hidden password input. Its evidence is distinct from the in-memory double.

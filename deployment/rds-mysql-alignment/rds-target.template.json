@@ -1,0 +1,31 @@
+{
+  "profile": "rds-mysql-v1",
+  "database": "tcss562_sync_rds_v1",
+  "instanceIdentifier": "tcss562-sync-rds-mysql",
+  "endpoint": null,
+  "functions": {
+    "prepare-round": {
+      "name": "tcss562-sync-prepare-round",
+      "codeSha256": "lJa6D+qH2AidFqbt9PDzRGWPfDFivctesYM/D+QiRWo=",
+      "url": "https://xl72e6jctn67akchdqbxy4yfyu0cxdze.lambda-url.us-east-2.on.aws/",
+      "secretArn": null
+    },
+    "transform": {
+      "name": "tcss562-sync-transform",
+      "codeSha256": "lJa6D+qH2AidFqbt9PDzRGWPfDFivctesYM/D+QiRWo=",
+      "url": "https://ctzkgzwmo5wmvgbv3u5kao4fgq0ouqst.lambda-url.us-east-2.on.aws/"
+    },
+    "load": {
+      "name": "tcss562-sync-load",
+      "codeSha256": "lJa6D+qH2AidFqbt9PDzRGWPfDFivctesYM/D+QiRWo=",
+      "url": "https://g4q3okzlbvf6wglm7wvspvirnu0clrwz.lambda-url.us-east-2.on.aws/",
+      "secretArn": null
+    },
+    "query": {
+      "name": "tcss562-sync-query",
+      "codeSha256": "lJa6D+qH2AidFqbt9PDzRGWPfDFivctesYM/D+QiRWo=",
+      "url": "https://u3flfvylmu7yjjyafbnz4almmq0cemac.lambda-url.us-east-2.on.aws/",
+      "secretArn": null
+    }
+  }
+}

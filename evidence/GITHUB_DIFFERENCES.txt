@@ -1,0 +1,249 @@
+GitHub main verified through read-only connector on 2026-12-04: c3052ec1b1c9ac7538d16c3496a4c6d995d63240
+Local HEAD: 2c0dd621e26f003c73b8246636a1bb844277f023
+
+Tracked changes relative to GitHub main:
+M	.gitignore
+A	AGENTS.md
+M	README.md
+A	deployment/AURORA_DEPLOYMENT.md
+A	deployment/AURORA_REVIEW_PLAN.md
+M	deployment/CLIENT_SYNC.md
+M	deployment/HANDOFF.md
+M	deployment/INTERFACE_CONTRACT_DRAFT.md
+M	deployment/LOAD.md
+M	deployment/LOCAL_REAL_CHAIN.md
+M	deployment/PROGRESS.md
+M	deployment/QUERY.md
+M	deployment/QUERY_PLAN.md
+A	deployment/SECRETS_CONFIGURATION.md
+M	deployment/SHARED_QUERY_CONTRACT.md
+A	deployment/SHARED_QUERY_CONTRACT_EN.md
+M	deployment/TRANSFORM.md
+A	deployment/aurora/CONFIGURATION_REVIEW.md
+A	deployment/aurora/POLICY_CHANGES.diff
+A	deployment/aurora/POLICY_REVIEW.md
+A	deployment/aurora/README.md
+A	deployment/aurora/READY_CHECKLIST.md
+A	deployment/aurora/SHORT_COURSE_EXPERIMENT.md
+A	deployment/aurora/admin-foundation.template.json
+A	deployment/aurora/admin.py
+A	deployment/aurora/administrator-bootstrap-policy.review.json
+A	deployment/aurora/administrator-cleanup-policy.review.json
+A	deployment/aurora/administrator-infrastructure-policy.review.json
+A	deployment/aurora/administrator-init-policy.review.json
+A	deployment/aurora/check_spec.py
+A	deployment/aurora/config.example.json
+A	deployment/aurora/create.sh
+A	deployment/aurora/deploy.py
+A	deployment/aurora/developer-cleanup-policy.review.json
+A	deployment/aurora/developer-functions-policy.review.json
+A	deployment/aurora/developer-infrastructure-policy.review.json
+A	deployment/aurora/generate_templates.py
+A	deployment/aurora/infrastructure.template.json
+A	deployment/aurora/test_static.py
+A	deployment/iam/AURORA_PREFLIGHT_READONLY.md
+A	deployment/iam/AURORA_PREFLIGHT_SUPPLEMENT.md
+M	deployment/iam/README.md
+A	deployment/iam/lifecycle/LIFECYCLE_REVIEW.md
+A	deployment/iam/lifecycle/administrator-infrastructure.review.json
+A	deployment/iam/lifecycle/administrator-init-secrets.review.json
+A	deployment/iam/lifecycle/developer-functions.review.json
+A	deployment/iam/lifecycle/developer-read.review.json
+A	deployment/iam/lifecycle/runtime-init.review.json
+A	deployment/iam/lifecycle/runtime-load.review.json
+A	deployment/iam/lifecycle/runtime-query.review.json
+A	deployment/iam/tlq-dev-aurora-preflight-readonly.json
+A	deployment/iam/tlq-dev-aurora-preflight-supplement-readonly.json
+A	deployment/iam/tlq-dev-transform-ohio.review.json
+A	deployment/iam/transform-execution-logs-ohio.review.json
+M	deployment/mysql-local/README.md
+M	pom.xml
+M	scripts/tests/test_tlq_client.py
+M	scripts/tlq-sync.sh
+M	scripts/tlq_client.py
+A	src/main/java/edu/uw/tcss562/tlq/AuroraInitHandler.java
+A	src/main/java/edu/uw/tcss562/tlq/DatabaseCredentials.java
+M	src/main/java/edu/uw/tcss562/tlq/JdbcLoadService.java
+M	src/main/java/edu/uw/tcss562/tlq/LoadUrlHandler.java
+M	src/main/java/edu/uw/tcss562/tlq/MysqlConnectionFactory.java
+M	src/main/java/edu/uw/tcss562/tlq/QueryRequest.java
+M	src/main/java/edu/uw/tcss562/tlq/QueryUrlHandler.java
+A	src/main/java/edu/uw/tcss562/tlq/SecretCredentials.java
+M	src/main/java/edu/uw/tcss562/tlq/TransformUrlHandler.java
+A	src/main/resources/aurora/schema.sql
+A	src/test/java/edu/uw/tcss562/tlq/AuroraInitHandlerTest.java
+M	src/test/java/edu/uw/tcss562/tlq/LocalHandlerHttpAdapter.java
+A	src/test/java/edu/uw/tcss562/tlq/SecretCredentialsTest.java
+M	src/test/java/edu/uw/tcss562/tlq/TransformUrlHandlerTest.java
+
+Untracked project source/doc additions:
+deployment/LOCAL_PREPARE_VALIDATION.md
+deployment/PAUSED_READONLY_DIAGNOSIS.md
+deployment/ROUND_PIPELINE.md
+deployment/TIMING.md
+deployment/TIMING_DEPLOYMENT.md
+deployment/aurora/OHIO_ROUND_UPGRADE_PLAN.md
+deployment/aurora/OHIO_V2_EXECUTION_CHECKLIST.md
+deployment/aurora/v2-admin/README.md
+deployment/aurora/v2-admin/endpoint-add-one-statement.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/endpoint-during-init.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/endpoint-full-preserved.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/endpoint-init-temporary-add.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/endpoint-original.snapshot.json
+deployment/aurora/v2-admin/init-temporary-secrets.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/initialize-v2.event.json
+deployment/aurora/v2-admin/packet-status.json
+deployment/aurora/v2-admin/prepare-caller-access.REVIEW.json
+deployment/aurora/v2-admin/prepare-generated-secret.resource-fragment.REVIEW.json
+deployment/aurora/v2-admin/prepare-role-trust.REVIEW.json
+deployment/aurora/v2-admin/prepare-secret-access.UNRESOLVED.REVIEW.json
+deployment/aurora/v2-admin/prepare-vpc-and-logs.REVIEW.json
+deployment/aurora/v2-admin/sha256-manifest.json
+deployment/aurora/v2-admin/verify-v2.event.json
+deployment/rds-mysql-alignment/00-create-database.REVIEW.sql
+deployment/rds-mysql-alignment/01-inspect-session.READ_ONLY.sql
+deployment/rds-mysql-alignment/02-grants.REVIEW.sql
+deployment/rds-mysql-alignment/CREATION_CHECKLIST.md
+deployment/rds-mysql-alignment/GP3_STORAGE_REVIEW.md
+deployment/rds-mysql-alignment/IMPLEMENTATION.md
+deployment/rds-mysql-alignment/JOE_DDL_COMPARISON.md
+deployment/rds-mysql-alignment/LAMBDA_PERMISSION_REVIEW.md
+deployment/rds-mysql-alignment/LOCAL_AWS_PROFILE_DIAGNOSIS.md
+deployment/rds-mysql-alignment/NETWORK_SELECTION_REVIEW.md
+deployment/rds-mysql-alignment/README.md
+deployment/rds-mysql-alignment/admin-helper/concurrency.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/creation-receipt.PENDING.json
+deployment/rds-mysql-alignment/admin-helper/endpoint-temporary-additions.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/endpoint-with-temporary.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/function-config.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/helper-execution-refresh.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/helper-execution-refresh.request.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/initialize.REVIEW.event.json
+deployment/rds-mysql-alignment/admin-helper/inspect.event.json
+deployment/rds-mysql-alignment/admin-helper/log-group.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/recover.REVIEW.event.json
+deployment/rds-mysql-alignment/admin-helper/recovery-inspect.REVIEW.event.json
+deployment/rds-mysql-alignment/admin-helper/role-create.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/runtime-bindings.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-existing.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-query-metadata.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/runtime-policy-exact-three.TEMPLATE.json
+deployment/rds-mysql-alignment/admin-helper/runtime-policy-recovery.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/runtime-policy.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/secret-recovery.REVIEW.md
+deployment/rds-mysql-alignment/admin-helper/sql-privilege-coverage.json
+deployment/rds-mysql-alignment/admin-helper/stage-query.REVIEW.event.json
+deployment/rds-mysql-alignment/admin-helper/trust-policy.REVIEW.json
+deployment/rds-mysql-alignment/admin-helper/verify.event.json
+deployment/rds-mysql-alignment/joe-payments_raw-20261126.REFERENCE.sql
+deployment/rds-mysql-alignment/joe-payments_raw-comparison.json
+deployment/rds-mysql-alignment/lambda-config.review.json
+deployment/rds-mysql-alignment/lambda-operator-policy.REVIEW.json
+deployment/rds-mysql-alignment/lambda-rds-permission-delta.REVIEW.json
+deployment/rds-mysql-alignment/lambda-rds-permission-option-A.REVIEW.json
+deployment/rds-mysql-alignment/lambda-rds-permission-option-B.REVIEW.json
+deployment/rds-mysql-alignment/local-aws-profile-diagnosis.json
+deployment/rds-mysql-alignment/parameter-classification.review.json
+deployment/rds-mysql-alignment/payment_aggregates.canonical.sql
+deployment/rds-mysql-alignment/prepared-artifacts.json
+deployment/rds-mysql-alignment/rds-settings.template.json
+deployment/rds-mysql-alignment/rds-target.template.json
+deployment/rds-mysql-alignment/tables.REVIEW.sql
+deployment/rds-mysql-alignment/target.review.json
+deployment/rds-mysql-alignment/validation-plan.review.json
+report/EXPERIMENTAL_METHOD.md
+report/EXPERIMENT_NOTES.md
+report/PRELIMINARY_RESULTS.md
+scripts/apply_helper_tag_repair.py
+scripts/audit_helper_effective_permissions.py
+scripts/audit_query_request_chain.py
+scripts/check-ohio-local-reference.ps1
+scripts/collect_completed_rds_release.py
+scripts/collect_query_denial_history.py
+scripts/collect_rds_admin_readiness.py
+scripts/complete_helper_policy_audit.py
+scripts/complete_query_chain_evidence.py
+scripts/continue_exact_metadata_recovery.py
+scripts/diagnose_exact_metadata_scope.py
+scripts/diagnose_secret_readback.py
+scripts/diagnostics/NoNetworkSecretRequest.java
+scripts/execute_exact_rds_recovery.py
+scripts/execute_rds_100k.py
+scripts/execute_rds_followups.py
+scripts/execute_rds_memory_100k.py
+scripts/execute_rds_recovery.py
+scripts/execute_rds_release.py
+scripts/execute_refreshed_three_secret_recovery.py
+scripts/export_timing_comparison.py
+scripts/finalize_completed_rds_release.py
+scripts/finalize_secret_diagnostic.py
+scripts/login_expiry_metadata.py
+scripts/package_exact_recovery.py
+scripts/package_helper_recovery.py
+scripts/prepare_exact_secret_policy.py
+scripts/prepare_query_metadata_repair.py
+scripts/rds_100k_progress.py
+scripts/rds_admin_cleanup_plan.py
+scripts/rds_profile.py
+scripts/reconcile_exact_query_read_stop.py
+scripts/reconcile_exact_stage_stop.py
+scripts/reconcile_recovery_stop.py
+scripts/record_exact_metadata_stop.py
+scripts/record_exact_recovery_preparation.py
+scripts/record_query_chain_checkpoint.py
+scripts/record_query_exact_read_stop.py
+scripts/record_recovery_checkpoint.py
+scripts/record_recovery_stop.py
+scripts/report_query_request_chain.py
+scripts/report_rds_100k.py
+scripts/report_rds_followups.py
+scripts/report_rds_memory_100k.py
+scripts/simulate_secret_readback.py
+scripts/tests/test_cloud_round_upgrade.py
+scripts/tests/test_exact_secret_policy.py
+scripts/tests/test_export_timing_comparison.py
+scripts/tests/test_local_http_prepare.py
+scripts/tests/test_login_expiry_metadata.py
+scripts/tests/test_query_metadata_repair.py
+scripts/tests/test_rds_admin_cleanup_plan.py
+scripts/tests/test_rds_profile.py
+scripts/tests/test_recovery_receipt.py
+scripts/tests/test_tlq_round.py
+scripts/tests/test_verify_timing_100k.py
+scripts/tests/test_verify_timing_10k.py
+scripts/tests/test_verify_timing_1k.py
+scripts/tlq-round.sh
+scripts/validate-ohio-100k.ps1
+scripts/validate-round-local.ps1
+scripts/validate_exact_secret_policy.py
+scripts/verify_timing_100k.py
+scripts/verify_timing_10k.py
+scripts/verify_timing_1k.py
+src/main/java/edu/uw/tcss562/tlq/AuroraV2InitHandler.java
+src/main/java/edu/uw/tcss562/tlq/HandlerTiming.java
+src/main/java/edu/uw/tcss562/tlq/LocalRoundPrepareMain.java
+src/main/java/edu/uw/tcss562/tlq/RdsAdminOnceHandler.java
+src/main/java/edu/uw/tcss562/tlq/RoundDatabase.java
+src/main/java/edu/uw/tcss562/tlq/RoundPrepareUrlHandler.java
+src/main/java/edu/uw/tcss562/tlq/RoundQueryService.java
+src/main/java/edu/uw/tcss562/tlq/RoundTarget.java
+src/main/resources/aurora/payment_aggregates.sql
+src/test/java/edu/uw/tcss562/tlq/AuroraV2InitHandlerTest.java
+src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceMain.java
+src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceTest.java
+src/test/java/edu/uw/tcss562/tlq/CloudRoundUpgradeTest.java
+src/test/java/edu/uw/tcss562/tlq/CsvAggregateReference.java
+src/test/java/edu/uw/tcss562/tlq/HandlerTimingTest.java
+src/test/java/edu/uw/tcss562/tlq/LocalPrepareValidationMain.java
+src/test/java/edu/uw/tcss562/tlq/LocalPrepareValidationTest.java
+src/test/java/edu/uw/tcss562/tlq/LocalRoundHttpMain.java
+src/test/java/edu/uw/tcss562/tlq/LocalRoundVerifyMain.java
+src/test/java/edu/uw/tcss562/tlq/LocalRoundVerifyTest.java
+src/test/java/edu/uw/tcss562/tlq/RdsAdminExactRecoveryTest.java
+src/test/java/edu/uw/tcss562/tlq/RdsAdminOnceHandlerTest.java
+src/test/java/edu/uw/tcss562/tlq/RdsAdminRecoveryTest.java
+src/test/java/edu/uw/tcss562/tlq/RdsProfileTest.java
+src/test/java/edu/uw/tcss562/tlq/RoundDatabaseTest.java
+src/test/java/edu/uw/tcss562/tlq/RoundHandlerTest.java
+src/test/java/edu/uw/tcss562/tlq/RoundLoadServiceTest.java
+src/test/java/edu/uw/tcss562/tlq/RoundQueryServiceTest.java

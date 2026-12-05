@@ -1,30 +1,30 @@
-# Transform 部署及验证记录
+# Transform Deployment and Validation Record
 
-部署身份：`arn:aws:iam::803964124311:user/tlq-dev`；全部 AWS CLI 调用显式使用 `--profile tcss562-dev --region us-west-2`，未回退 root/default。
+Identity: `arn:aws:iam::803964124311:user/tlq-dev`; every CLI request explicitly used `--profile tcss562-dev --region us-west-2`, without root/default fallback.
 
-| 项目 | 实际配置 |
+| Item | Observed configuration |
 | --- | --- |
-| 函数 | tcss562-sync-transform |
-| 运行时、架构 | Java 21、x86_64 |
-| 内存、超时 | 512 MiB、30 秒 |
+| Function | tcss562-sync-transform |
+| Runtime/architecture | Java 21, x86_64 |
+| Memory/timeout | 512 MiB, 30 seconds |
 | Handler | edu.uw.tcss562.tlq.TransformUrlHandler::handleRequest |
-| 执行角色 | tcss562-transform-exec（只写指定日志组） |
-| 日志组 | /aws/lambda/tcss562-sync-transform，保留 7 天 |
-| URL 认证、响应 | AWS_IAM、BUFFERED |
-| JAR 大小 | 3,247,731 字节 |
-| JAR / 云端 CodeSha256 | SDNwgLqTmvE6ZFikj1ot59w7tLo0Rb6NshnwPc0/BLY= |
+| Execution role | tcss562-transform-exec, designated log group only |
+| Log group | /aws/lambda/tcss562-sync-transform, 7-day retention |
+| URL authentication/response | AWS_IAM, BUFFERED |
+| JAR bytes | 3,247,731 |
+| JAR/cloud CodeSha256 | SDNwgLqTmvE6ZFikj1ot59w7tLo0Rb6NshnwPc0/BLY= |
 
-Function URL：https://bmspraci2ildwvjxpqq4rku42y0xraqo.lambda-url.us-west-2.on.aws/
+Function URL: https://bmspraci2ildwvjxpqq4rku42y0xraqo.lambda-url.us-west-2.on.aws/
 
-最新源码执行 `mvn clean package`，15 项测试全部通过；云端代码哈希与 JAR 一致。
-真实输入为完整 1K 数据中最前面的 200 条，批 CSV 为 103,734 字节；签名 POST 返回 200。
-返回 JSON 为 619,834 字节，200 个对象，每个 75 个字符串字段，逐字段及顺序均与本地 JAR 转换结果和原始数据一致。
-同 URL 的未认证 POST 返回 403。
-签名使用开发 profile 的临时凭证，仅在验证进程内存中使用，未输出或写入文件。
+At this deployment milestone, `mvn clean package` passed all 15 tests and the cloud hash matched the JAR.
+The first real 200 records of the complete 1K input produced a 103,734-byte CSV request and signed POST 200.
+Response: 619,834 JSON bytes, 200 objects with 75 string fields each; all fields/order matched the local JAR and source.
+An unsigned POST to the same URL returned 403.
+Signing used the developer profile's temporary credentials only in process memory, never output or files.
 
-本次请求 ID：f238a556-c44c-4da8-a08b-2bcb89426259。
-CloudWatch REPORT：Duration 829.23 ms；Init Duration 847.84 ms；Billed Duration 1678 ms；Max Memory Used 117 MB。
-客户端端到端 2221.99 ms。以上为单次冷启动观测，不代表稳定性能或平均值。
-忽略目录 `test-output/` 保存部署元数据、验证摘要及返回 JSON，不包含凭证或签名请求头。
+Request ID: f238a556-c44c-4da8-a08b-2bcb89426259.
+CloudWatch REPORT: Duration 829.23 ms; Init Duration 847.84 ms; Billed Duration 1678 ms; Max Memory Used 117 MB.
+Client end-to-end: 2221.99 ms. This single cold observation is not an average or steady-state performance claim.
+Ignored `test-output/` holds deployment metadata, summary, and returned JSON, without credentials or signed authorization headers.
 
-未修改或扩大 IAM 权限，未部署 Load、Query、数据库，未提交或推送代码。
+No IAM expansion, Load/Query/database deployment, commit, or push occurred in this milestone.

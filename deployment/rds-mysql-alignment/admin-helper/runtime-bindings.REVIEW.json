@@ -1,0 +1,26 @@
+{
+  "status": "BIND_EXACT_CREATED_ARNS_AFTER_INITIALIZATION",
+  "initializationId": "0491946a-c634-4582-beea-20abdbbe6299",
+  "bindings": [
+    {
+      "roleArn": "arn:aws:iam::803964124311:role/tcss562-sync-prepare-round-role",
+      "action": "secretsmanager:GetSecretValue",
+      "secretArnFrom": "initialization.createdSecretArns.prepare",
+      "expectedArnPattern": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-[A-Za-z0-9]{6}"
+    },
+    {
+      "roleArn": "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+      "action": "secretsmanager:GetSecretValue",
+      "secretArnFrom": "initialization.createdSecretArns.load",
+      "expectedArnPattern": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-[A-Za-z0-9]{6}"
+    },
+    {
+      "roleArn": "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+      "action": "secretsmanager:GetSecretValue",
+      "secretArnFrom": "initialization.createdSecretArns.query",
+      "expectedArnPattern": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-[A-Za-z0-9]{6}"
+    }
+  ],
+  "preserveOldPolicies": true,
+  "kmsPolicyChanges": false
+}

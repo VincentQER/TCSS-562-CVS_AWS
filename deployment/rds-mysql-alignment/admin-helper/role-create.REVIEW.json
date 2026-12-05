@@ -1,0 +1,27 @@
+{
+  "RoleName": "tcss562-sync-rds-admin-once-role",
+  "Description": "Temporary exact-target RDS initialization; no application master access",
+  "AssumeRolePolicyDocument": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Principal": {
+          "Service": "lambda.amazonaws.com"
+        },
+        "Action": "sts:AssumeRole"
+      }
+    ]
+  },
+  "Tags": [
+    {
+      "Key": "Project",
+      "Value": "tcss562-sync"
+    },
+    {
+      "Key": "InitializationId",
+      "Value": "0491946a-c634-4582-beea-20abdbbe6299"
+    }
+  ],
+  "RuntimeInlinePolicyName": "RdsAdminOnceRuntime"
+}

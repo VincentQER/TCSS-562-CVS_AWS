@@ -11,7 +11,7 @@ import java.util.Set;
 
 public record QueryRequest(String runId, String state, String year, List<Dimension> groupBy, Set<Metric> metrics) {
     public enum Dimension {
-        STATE("state", "recipientState"), YEAR("year", "programYear");
+        STATE("state", "recipientState"), YEAR("year", "programYear"), HOSPITAL("hospital", "teachingHospitalName");
         public final String key;
         public final String column;
         Dimension(String key, String column) { this.key = key; this.column = column; }

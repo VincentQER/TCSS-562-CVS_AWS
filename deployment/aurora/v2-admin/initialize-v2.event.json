@@ -1,0 +1,4 @@
+{
+  "operation": "initialize-v2",
+  "acknowledgeDdlAutoCommit": true
+}

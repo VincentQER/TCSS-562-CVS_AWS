@@ -1,0 +1,12 @@
+{
+  "EngineVersion": "",
+  "VpcId": "vpc-064db30f86f55ef36",
+  "SubnetIds": [],
+  "BackupRetentionDays": 7,
+  "LambdaMemoryMiB": 512,
+  "LambdaTimeoutSeconds": 30,
+  "ReservedConcurrency": 2,
+  "NetworkReviewed": false,
+  "SchemaReviewed": false,
+  "EngineVersionConfirmed": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "EXISTING_PROFILE_VERIFIED_OUTSIDE_SANDBOX",
+  "profile": "tcss562-dev",
+  "regionForEveryCommand": "us-east-2",
+  "account": "803964124311",
+  "identityArn": "arn:aws:iam::803964124311:user/tlq-dev",
+  "cause": "Sandbox filesystem visibility hid the existing user .aws configuration; profile was not actually absent on host",
+  "existingAuthMethod": "Existing AWS CLI login session; credential/cache contents not inspected",
+  "defaultRegionConfigured": false,
+  "newCredentialsCreated": false,
+  "identitySwitched": false,
+  "rdsCreation": "USER_REPORTED_SUBMITTED_CREATING_NOT_LIVE_QUERIED",
+  "cloudWritesByAgent": false
+}

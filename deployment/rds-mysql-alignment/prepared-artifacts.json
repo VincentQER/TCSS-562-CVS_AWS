@@ -1,0 +1,11 @@
+{
+  "status": "LOCAL_CODE_IMPLEMENTED_BUILT_AND_VALIDATED_NOT_DEPLOYED",
+  "canonicalSqlSha256": "e1305eda0019983cc2e67d7d7bd77ab3424138554756c9e4b7fada0c795f5fce",
+  "joeSettingsConfirmed": false,
+  "runtimeGuardsChanged": true,
+  "deploymentPackageRebuilt": true,
+  "cloudResourcesCreated": 0,
+  "sqlExecuted": false,
+  "oldAuroraProfileRetained": true,
+  "hardwareTargetAgreed": true
+}

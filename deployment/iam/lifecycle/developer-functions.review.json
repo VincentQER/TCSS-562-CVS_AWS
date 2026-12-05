@@ -1,0 +1,166 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ApplicationVpcConfiguration",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunction",
+        "lambda:UpdateFunctionConfiguration"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2",
+          "lambda:VpcIds": "vpc-064db30f86f55ef36"
+        },
+        "ForAllValues:StringEquals": {
+          "lambda:SubnetIds": [
+            "subnet-0e2f2a32aa80c0f5f",
+            "subnet-0bc4a5d74fc15d7c9"
+          ]
+        },
+        "Null": {
+          "lambda:SubnetIds": "false"
+        }
+      }
+    },
+    {
+      "Sid": "ApplicationFunctions",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:UpdateFunctionCode",
+        "lambda:GetFunction",
+        "lambda:GetFunctionConfiguration",
+        "lambda:PutFunctionConcurrency",
+        "lambda:DeleteFunction",
+        "lambda:GetFunctionUrlConfig",
+        "lambda:DeleteFunctionUrlConfig",
+        "lambda:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "IamUrlsOnly",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:CreateFunctionUrlConfig",
+        "lambda:UpdateFunctionUrlConfig",
+        "lambda:InvokeFunctionUrl"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "lambda:FunctionUrlAuthType": "AWS_IAM",
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "InvokeApplicationsOnlyViaUrl",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:InvokeFunction"
+      ],
+      "Resource": [
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-load",
+        "arn:aws:lambda:us-east-2:803964124311:function:tcss562-sync-query"
+      ],
+      "Condition": {
+        "Bool": {
+          "lambda:InvokedViaFunctionUrl": "true"
+        },
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "PassOnlyApplicationRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+        "arn:aws:iam::803964124311:role/tcss562-sync-query-exec"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "lambda.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid": "ApplicationLogGroups",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:PutRetentionPolicy",
+        "logs:DeleteLogGroup",
+        "logs:DescribeLogStreams",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ApplicationLogTags",
+      "Effect": "Allow",
+      "Action": [
+        "logs:TagResource",
+        "logs:TagLogGroup"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:*",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    },
+    {
+      "Sid": "ApplicationLogEvents",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-load:log-stream:*",
+        "arn:aws:logs:us-east-2:803964124311:log-group:/aws/lambda/tcss562-sync-query:log-stream:*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        }
+      }
+    }
+  ]
+}

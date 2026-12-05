@@ -1,0 +1,31 @@
+{
+  "status": "PASSED_WITH_INTENTIONAL_TEST_EXCEPTIONS",
+  "hanOccurrences": [
+    {
+      "path": "scripts/tests/test_tlq_client.py",
+      "line": 177,
+      "reason": "Intentional Unicode test input; preserves UTF-8, quoting, byte count or password character behavior."
+    },
+    {
+      "path": "scripts/tests/test_tlq_client.py",
+      "line": 274,
+      "reason": "Intentional Unicode test input; preserves UTF-8, quoting, byte count or password character behavior."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CloudRoundReferenceTest.java",
+      "line": 87,
+      "reason": "Intentional Unicode test input; preserves UTF-8, quoting, byte count or password character behavior."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/CsvBatcherTest.java",
+      "line": 24,
+      "reason": "Intentional Unicode test input; preserves UTF-8, quoting, byte count or password character behavior."
+    },
+    {
+      "path": "src/test/java/edu/uw/tcss562/tlq/TransformUrlHandlerTest.java",
+      "line": 24,
+      "reason": "Intentional Unicode test input; preserves UTF-8, quoting, byte count or password character behavior."
+    }
+  ],
+  "englishDocumentation": true
+}

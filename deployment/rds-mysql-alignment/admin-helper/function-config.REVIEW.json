@@ -1,0 +1,33 @@
+{
+  "FunctionName": "tcss562-sync-rds-admin-once",
+  "Runtime": "java21",
+  "Role": "arn:aws:iam::803964124311:role/tcss562-sync-rds-admin-once-role",
+  "Handler": "edu.uw.tcss562.tlq.RdsAdminOnceHandler::handleRequest",
+  "Timeout": 120,
+  "MemorySize": 512,
+  "Architectures": [
+    "x86_64"
+  ],
+  "VpcConfig": {
+    "SubnetIds": [
+      "subnet-0e2f2a32aa80c0f5f",
+      "subnet-0bc4a5d74fc15d7c9"
+    ],
+    "SecurityGroupIds": [
+      "sg-0eb53de41b6e5211c"
+    ]
+  },
+  "Environment": {
+    "Variables": {
+      "DB_HOST": "tcss562-sync-rds-mysql.cj6ke4cew4eg.us-east-2.rds.amazonaws.com",
+      "DB_NAME": "tcss562_sync_rds_v1",
+      "DB_SSL_MODE": "VERIFY_IDENTITY",
+      "MASTER_SECRET_ARN": "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!db-ada3daf6-328b-43e2-a2d2-57554f59cec8-iqHI2M",
+      "INITIALIZATION_ID": "0491946a-c634-4582-beea-20abdbbe6299"
+    }
+  },
+  "Tags": {
+    "Project": "tcss562-sync",
+    "InitializationId": "0491946a-c634-4582-beea-20abdbbe6299"
+  }
+}

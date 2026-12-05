@@ -1,0 +1,25 @@
+{
+  "status": "PENDING",
+  "joeSettingsMatched": false,
+  "businessRulesCompatible": false,
+  "global": {
+    "character_set_server": null,
+    "collation_server": null,
+    "sql_mode": null,
+    "time_zone": null,
+    "system_time_zone": null,
+    "lower_case_table_names": null,
+    "default_storage_engine": null
+  },
+  "session": {
+    "character_set_client": null,
+    "character_set_connection": null,
+    "collation_connection": null,
+    "sql_mode": null,
+    "time_zone": null
+  },
+  "schema": {
+    "character_set": null,
+    "collation": null
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "operation": "initialize",
+  "inspectionSha256": "REPLACE_WITH_APPROVED_INSPECT_SHA256",
+  "approvedCharset": "utf8mb4",
+  "approvedCollation": "utf8mb4_0900_ai_ci",
+  "acknowledgeDdlAutoCommit": true,
+  "acknowledgeNoAutomaticRetry": true
+}

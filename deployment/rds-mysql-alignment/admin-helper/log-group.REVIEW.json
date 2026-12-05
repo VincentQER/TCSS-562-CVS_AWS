@@ -1,0 +1,9 @@
+{
+  "logGroupName": "/aws/lambda/tcss562-sync-rds-admin-once",
+  "retentionInDays": 7,
+  "tags": {
+    "Project": "tcss562-sync",
+    "InitializationId": "0491946a-c634-4582-beea-20abdbbe6299"
+  },
+  "ifExisting": "Preserve and record existing log group; do not retag, delete or change retention automatically"
+}

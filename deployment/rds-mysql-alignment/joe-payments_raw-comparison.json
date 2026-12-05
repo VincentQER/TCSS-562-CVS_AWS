@@ -1,0 +1,1456 @@
+{
+  "comparison": "LOCAL_STATIC_ONLY_NO_SQL_EXECUTION",
+  "referenceFormatting": "Faithful transcription of user-supplied Joe DDL with whitespace and SQL keyword case normalized; explicit nullable business columns retained. Not a proposed replacement schema.",
+  "referenceFile": "joe-payments_raw-20261126.REFERENCE.sql",
+  "referenceSha256": "49be738d51fc4c1a136c5561a659764a570008475557eb084f71f68aa6409325",
+  "canonicalSource": "src/main/resources/aurora/payment_aggregates.sql",
+  "localColumnCount": 79,
+  "joeColumnCount": 80,
+  "sharedColumnCount": 79,
+  "onlyJoe": [
+    "record_uuid"
+  ],
+  "onlyLocal": [],
+  "sharedDefinitionDifferences": {},
+  "sharedColumns": [
+    {
+      "name": "id",
+      "local": {
+        "type": "bigint",
+        "nullable": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "default": null
+      },
+      "joe": {
+        "type": "bigint",
+        "nullable": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "run_id",
+      "local": {
+        "type": "varchar(1024)",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "varchar(1024)",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "source_object_key",
+      "local": {
+        "type": "varchar(1024)",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "varchar(1024)",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "changeType",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredRecipientType",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "teachingHospitalCcn",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "teachingHospitalId",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "teachingHospitalName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianProfileId",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianFirstName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianMiddleName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLastName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianNameSuffix",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientPrimaryBusinessStreetAddressLine1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientPrimaryBusinessStreetAddressLine2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientCity",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientState",
+      "local": {
+        "type": "varchar(255)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "varchar(255)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientZipCode",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientCountry",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientProvince",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recipientPostalCode",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianPrimaryType",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianSpecialty",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLicenseStateCode1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLicenseStateCode2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLicenseStateCode3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLicenseStateCode4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianLicenseStateCode5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "submittingApplicableManufacturerOrApplicableGpoName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "applicableManufacturerOrApplicableGpoMakingPaymentId",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "applicableManufacturerOrApplicableGpoMakingPaymentName",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "applicableManufacturerOrApplicableGpoMakingPaymentState",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "applicableManufacturerOrApplicableGpoMakingPaymentCountry",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "totalAmountOfPaymentUsdollars",
+      "local": {
+        "type": "varchar(64)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "varchar(64)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "dateOfPayment",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "numberOfPaymentsIncludedInTotalAmount",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "formOfPaymentOrTransferOfValue",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "natureOfPaymentOrTransferOfValue",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "cityOfTravel",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "stateOfTravel",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "countryOfTravel",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "physicianOwnershipIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "thirdPartyPaymentRecipientIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfThirdPartyEntityReceivingPaymentOrTransferOfValue",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "charityIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "thirdPartyEqualsCoveredRecipientIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "contextualInformation",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "delayInPublicationIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "recordId",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "disputeStatusForPublication",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "relatedProductIndicator",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredOrNoncoveredIndicator1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "indicateDrugOrBiologicalOrDeviceOrMedicalSupply1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "productCategoryOrTherapeuticArea1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "associatedDrugOrBiologicalNdc1",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredOrNoncoveredIndicator2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "indicateDrugOrBiologicalOrDeviceOrMedicalSupply2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "productCategoryOrTherapeuticArea2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "associatedDrugOrBiologicalNdc2",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredOrNoncoveredIndicator3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "indicateDrugOrBiologicalOrDeviceOrMedicalSupply3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "productCategoryOrTherapeuticArea3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "associatedDrugOrBiologicalNdc3",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredOrNoncoveredIndicator4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "indicateDrugOrBiologicalOrDeviceOrMedicalSupply4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "productCategoryOrTherapeuticArea4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "associatedDrugOrBiologicalNdc4",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "coveredOrNoncoveredIndicator5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "indicateDrugOrBiologicalOrDeviceOrMedicalSupply5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "productCategoryOrTherapeuticArea5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "nameOfDrugOrBiologicalOrDeviceOrMedicalSupply5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "associatedDrugOrBiologicalNdc5",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "programYear",
+      "local": {
+        "type": "varchar(32)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "varchar(32)",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "paymentPublicationDate",
+      "local": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "joe": {
+        "type": "text",
+        "nullable": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": null
+      },
+      "same": true
+    },
+    {
+      "name": "loaded_at",
+      "local": {
+        "type": "timestamp",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": "CURRENT_TIMESTAMP"
+      },
+      "joe": {
+        "type": "timestamp",
+        "nullable": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "default": "CURRENT_TIMESTAMP"
+      },
+      "same": true
+    }
+  ],
+  "joeOnlyColumnDefinition": {
+    "type": "char(36)",
+    "nullable": false,
+    "primaryKey": false,
+    "autoIncrement": false,
+    "default": null
+  },
+  "localSecondaryIndexes": [
+    "idx_payments_raw_recipient_state (recipientState)",
+    "idx_payments_raw_teaching_hospital_name (teachingHospitalName(255))"
+  ],
+  "joeSecondaryIndexes": [
+    "uq_payments_raw_record_uuid UNIQUE (record_uuid)"
+  ],
+  "uuidGeneration": "NOT_SUPPLIED: no default/generated expression in supplied DDL; application/trigger generation and duplicate behavior unknown",
+  "collationEvidence": "Joe stated utf8mb4_0900_ai_ci; effective server/schema/table/column and connection settings not observed",
+  "sqlMode": "UNKNOWN_UNCHANGED"
+}

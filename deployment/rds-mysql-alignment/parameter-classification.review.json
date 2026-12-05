@@ -1,0 +1,81 @@
+{
+  "status": "LOCAL_PLANNING_ONLY_NO_ACTIONS_EXECUTED",
+  "confirmedHardware": {
+    "product": "RDS for MySQL Community",
+    "engine": "mysql",
+    "engineVersion": "8.4.11",
+    "instanceClass": "db.m7g.xlarge",
+    "vcpu": 4,
+    "memoryGiB": 16,
+    "multiAz": false,
+    "storageType": "gp3",
+    "allocatedStorageGiB": 20,
+    "region": "us-east-2",
+    "iops": 3000,
+    "storageThroughputMiBps": 125,
+    "additionalPerformancePurchase": false
+  },
+  "storageConfirmationClosed": true,
+  "categories": {
+    "1_business_results_must_be_explicit": {
+      "parameters": [
+        "character_set_server",
+        "collation_server",
+        "database_charset",
+        "database_collation",
+        "table_and_column_charsets_collations",
+        "global_sql_mode",
+        "session_sql_mode",
+        "default_storage_engine"
+      ],
+      "rule": "Confirm relevant effective values/semantics before business DDL and validation; do not infer equivalence from defaults. InnoDB and unchanged canonical rules are required."
+    },
+    "2_defaults_allowed_record_actual": {
+      "parameters": [
+        "global_time_zone",
+        "session_time_zone",
+        "system_time_zone",
+        "lower_case_table_names",
+        "parameter_group_name",
+        "parameter_group_overrides",
+        "innodb_dedicated_server",
+        "innodb_buffer_pool_size",
+        "innodb_redo_log_capacity",
+        "innodb_flush_log_at_trx_commit",
+        "sync_binlog",
+        "transaction_isolation",
+        "max_connections",
+        "max_allowed_packet",
+        "binlog_format",
+        "backup_retention",
+        "availability_zone",
+        "monitoring_configuration"
+      ],
+      "rule": "Use engine defaults without waiting for Joe to choose each value. Record actual settings and material performance differences; not an assertion that defaults are identical. Elevate any setting if business SQL/topology later changes."
+    },
+    "3_independent_secure_connection": {
+      "parameters": [
+        "require_secure_transport",
+        "tls_version",
+        "account_authentication_plugin",
+        "ca_certificate_identifier",
+        "public_access",
+        "passwords",
+        "credential_material",
+        "secret_arns",
+        "endpoint_hostnames",
+        "database_account_names",
+        "ca_chains",
+        "vpc_subnet_and_security_group_ids",
+        "kms_key_identifiers"
+      ],
+      "rule": "Manage independently. Require secure, compatible, verified local connections; never request equal passwords/credentials/certificates or export their contents."
+    }
+  },
+  "settingsTemplateApprovalMeaning": {
+    "joeSettingsMatched": "Agreement/compatibility of business-result settings only, not equality of defaults or independent security material",
+    "businessRulesCompatible": "Canonical SQL and transaction/string/duplicate contracts remain valid",
+    "status": "APPROVED only after business review plus local actual/default/TLS evidence; current template remains PENDING"
+  },
+  "runtimeOrPackageChanged": false
+}

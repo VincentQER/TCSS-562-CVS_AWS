@@ -1,0 +1,7 @@
+{
+  "operation": "recoveryInspect",
+  "initializationId": "0491946a-c634-4582-beea-20abdbbe6299",
+  "prepareSecretArn": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-MiGVgc",
+  "prepareVersionId": "ef9ad278-9898-36bb-8b7c-6bf91bf45470",
+  "inspectionSha256": "80fd8f4496e9b9c078092b8836f17106b6d0d2db84b2fc1eb571df62a816de7e"
+}

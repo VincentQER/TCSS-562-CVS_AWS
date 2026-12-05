@@ -1,64 +1,64 @@
-# 客户端同步 TLQ 接口契约草案 v0.3
+# Client-Synchronous TLQ Interface Contract Draft v0.3
 
-本次仅更新文档，不修改实现、不部署或调用 AWS。本文的“已确认”与“待确认”分开标记，待确认建议不视为最终规则。
+This document-only revision changes no implementation and deploys or calls nothing in AWS. Confirmed decisions and pending proposals are distinguished; proposals are not final rules.
 
-## 已确认
+## Confirmed decisions
 
-- 数据库计划为 Aurora MySQL，区域 us-east-2；实例规格和引擎版本待确认，不执行 PostgreSQL 方案。
-- 沿用现有 Transform 的 75 字段字符串 JSON 契约；Load 请求体为 JSON 数组。
-- 完整保留 CSV 中的重复记录，不按 Record_ID 去重，不将 Record_ID 设为唯一键。
-- Load 每次直接 INSERT，保留 run_id 隔离不同实验；不执行去重、UPSERT 或覆盖写入。
-- 暂不实现 load_batches、内容哈希或批次重试幂等；此前以 (run_id, batch_id) 防重的设计不再适用于当前版本。
-- 每批使用独立事务，整批成功才提交；事务失败整体回滚，不返回部分成功。
-- 客户端暂不自动重试 Load。提交结果不确定时停止该轮实验并报告，不重发同一批。
-- COUNT、SUM、AVG 的输入包含源文件中保留的重复记录；不使用 DISTINCT 排除重复记录。
-- 聚合如何处理空金额仍待确认；保留重复记录的决定不等于将空金额视为零。
+- Use Aurora MySQL in us-east-2, not PostgreSQL. Historical draft: instance class/version were pending; see the current deployment documents for the later selection.
+- Preserve Transform's existing 75-string-field JSON contract. Load accepts an array.
+- Preserve every duplicate CSV record; do not deduplicate by Record_ID or make it unique.
+- Load uses plain INSERT each time and run_id isolation, without deduplication, UPSERT, or overwrite.
+- Do not implement load_batches, content hashes, or batch retry idempotency. The previous (run_id, batch_id) replay-prevention design is obsolete for this version.
+- Use a separate transaction per batch; commit only after the whole batch succeeds. Roll back transaction failures without partial success.
+- The client does not automatically retry Load. Stop and report the run if commit outcome is uncertain; do not resend the batch.
+- Retained duplicate records contribute to COUNT, SUM, and AVG. Do not remove them with DISTINCT.
+- Null-amount aggregation remains pending; preserving duplicates does not mean treating empty amounts as zero.
 
-## Load 接口草案
+## Proposed Load interface
 
-| 项目 | 当前草案 | 状态 |
+| Item | Current proposal | Status |
 | --- | --- | --- |
-| HTTP 方法与类型 | POST，application/json | 待双方确认 |
-| 请求体 | 现有 75 字段字符串对象数组 | 沿用现有数据契约 |
-| 实验编号请求头 | X-TLQ-Run-Id | 名称、格式、长度及实验生命周期待确认 |
-| 批次编号请求头 | 当前最小接口不要求 X-TLQ-Batch-Id，不用于幂等 | 如需诊断追踪，另行确认是否保留及命名 |
-| 起始记录序号请求头 | 当前不要求 X-TLQ-Start-Record | 如需追踪源位置，另行确认是否保留及命名 |
-| 源记录编号与表主键 | source_row_number 可供追踪；此前复合源记录标识不再作为当前最小接口要求 | 是否保留、编号约定及表主键方案待确认，不以其实现重试幂等 |
-| 成功响应 | 建议 committedRecords，表示本次事务成功提交的记录数；移除 replayed | 计数含义确定，响应字段名称待确认 |
-| 事务边界 | 每批独立事务，整批提交；失败整体回滚，不登记批次表 | 已确认 |
+| HTTP method/type | POST, application/json | Pending shared agreement |
+| Body | Existing array of 75-string-field objects | Existing data contract |
+| Experiment header | X-TLQ-Run-Id | Name, format, length, and lifecycle pending |
+| Batch header | X-TLQ-Batch-Id is not required or used for idempotency | Agree separately if diagnostic tracing is needed |
+| Starting-record header | X-TLQ-Start-Record is not required | Agree separately if source-position tracing is needed |
+| Source identity/primary key | source_row_number may support tracing; the earlier composite source identity is not a minimum-interface requirement | Retention, numbering, and primary key pending; no retry idempotency based on it |
+| Success response | Proposed committedRecords: records committed by this transaction; remove replayed | Count meaning confirmed; response name pending |
+| Transaction | One complete commit per batch; failure rollback; no batch ledger | Confirmed |
 
-### 客户端失败处理与实验完整性
+### Client failure handling and experiment integrity
 
-- 成功响应仅在数据库提交确认成功后返回；重复发送已成功提交的请求可能再次插入，不提供幂等保证。
-- 客户端不自动重试 Load，包括 HTTP 错误、连接中断和超时；不启用隐式 POST 重试。
-- 写入或提交失败且回滚确认成功时，该批没有新增已提交记录；此前其他已成功批次仍保留。
-- 提交期间断线、客户端未收到成功响应等情况，可能已提交，也可能未提交；不能宣称已回滚或已写入零条。
-- 遇到提交结果不确定，立即停止该轮实验并报告不确定状态，不自动重发、不继续后续批次或生成正式 Query 实验结果。
-- 该轮已提交的数据不自动删除。后续检查、清理或重新实验的流程另行确认，避免将不完整实验当作完整结果。
-- 错误响应格式、错误状态码及实验状态的记录方式待确认，不恢复批次登记或内容哈希机制。
+- Return success only after the database acknowledges commit. Repeating a successful request may insert again; there is no idempotency guarantee.
+- Do not automatically retry Load for HTTP errors, disconnects, or timeouts. Do not enable implicit POST retries.
+- If a write/commit fails and rollback is confirmed, that batch adds no committed records. Earlier successful batches remain.
+- A disconnect during commit or missing client success response may mean either committed or uncommitted. Do not claim rollback or zero inserted rows.
+- Stop an uncertain run immediately. Do not resend, continue later batches, or produce a formal Query experiment result.
+- Do not automatically delete committed data. Agree on later investigation/cleanup/new-run procedures so incomplete runs are not reported as complete.
+- Error shape/status and experiment-state recording remain pending. Do not restore batch registration or content hashes.
 
-## 数据类型及校验：待确认
+## Types and validation: pending agreement
 
-- 金额：建议 DECIMAL，Java 使用 BigDecimal；总精度、小数位、负数、千位分隔符、超限值及额外小数位的处理待确认，不静默截断或舍入。
-- 日期：严格校验真实日历日期，不自动修正不存在的日期；兼容样例中实际出现的月、日位数（1 或 2 位），不接受尾随字符。年份格式及其他可接受格式待确认。
-- 空值：区分空字符串、空格、缺失字段和 JSON null；是否 trim、哪些字段映射为 SQL NULL 待确认。
-- 非法日期或金额的具体校验与处理规则待确认；若判定为批次失败，遵循整批回滚，不部分提交。
-- ID、邮编、NDC 保持字符串并保留前导零；Record_ID 不设置唯一约束。
-- 年份、次数的数据库类型和合法范围待确认；日期暂建议 DATE。
-- 字段长度需根据完整数据统计并与队友统一；暂建议 utf8mb4，排序规则、大小写比较和超长字段处理待确认，不静默截断。
+- Amounts: DECIMAL with Java BigDecimal is proposed. Precision, scale, negatives, thousands separators, overflow, and extra fractional digits remain pending. Never silently truncate or round.
+- Dates: validate real calendar dates strictly without correcting nonexistent dates. Support the one- or two-digit months/days actually present in samples; reject trailing characters. Year syntax and other accepted formats remain pending.
+- Distinguish empty strings, spaces, missing fields, and JSON null. Trimming and SQL NULL mappings remain pending.
+- Invalid date/amount rules remain pending. If rejected as a batch failure, roll back the whole batch, not a partial subset.
+- Keep IDs, ZIP codes, and NDC as strings with leading zeros. Record_ID is not unique.
+- Year/count database types and valid ranges remain pending; DATE is provisionally suggested for dates.
+- Determine field lengths from full data and align them. utf8mb4 is proposed; collation, case comparison, and overlength handling remain pending. No silent truncation.
 
-## Query 接口草案
+## Proposed Query interface
 
-- 必须限定 run_id，隔离不同实验数据；请求参数名称及格式待确认。
-- 支持按州、年份过滤，以及按州、年份或两者分组；过滤与分组字段名称、边界及空值行为待确认。
-- 指标包含 COUNT、金额 SUM、金额 AVG；源文件中的重复记录均保留其贡献，不做 DISTINCT 聚合。
-- COUNT 是 COUNT(*) 还是 COUNT(指定字段)，以及金额为 NULL 时 SUM/AVG 的处理，待双方确认。
-- 使用参数化查询绑定过滤值，分组字段和指标只从服务端白名单映射；不拼接客户端提供的任意 SQL。
-- SUM/AVG 的计算与返回精度、小数位、舍入模式、全空值或无匹配结果的表示待确认；金额结果暂建议十进制字符串。
-- 响应字段名、结果排序及分页或返回数量限制待确认。
+- Require run_id to isolate experiments; parameter naming/format remain pending.
+- Support state/year filters and state, year, or combined grouping. Names, boundaries, and empty-value behavior remain pending.
+- Include COUNT, payment SUM, and payment AVG; preserve each duplicate's contribution, without DISTINCT aggregation.
+- COUNT(*) versus COUNT(column) and NULL handling were pending in this draft; the implemented provisional rules are described in the Query documents.
+- Bind filters with parameters; map grouping fields/metrics from server allowlists, never arbitrary client SQL.
+- SUM/AVG calculation/response precision, scale, rounding, all-null/no-match output remain pending. Decimal strings are proposed for amount results.
+- Response field names, ordering, and pagination/result limits remain pending.
 
-## 后续共同确认
+## Shared follow-up
 
-双方统一实验编号约定、源位置追踪是否保留、表主键、错误响应、类型转换和聚合预期结果。
-实验数据集一致性的核对方式另行确认；当前 Load 不实现批次内容哈希、批次登记或重试幂等。
-Load/Query 部署区域与数据库网络连接方案待确认；现有 Transform 在 us-west-2，数据库计划在 us-east-2。
+Align experiment IDs, optional source tracking, primary key, errors, conversions, and expected aggregates.
+Agree separately on dataset equality checks. Current Load has no batch hashes, ledger, or retry idempotency.
+Confirm deployed Load/Query networking and region. Existing Transform is in us-west-2; Aurora is planned for us-east-2.

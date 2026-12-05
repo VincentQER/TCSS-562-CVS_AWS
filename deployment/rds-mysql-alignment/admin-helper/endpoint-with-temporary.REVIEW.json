@@ -1,0 +1,95 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/load-uAT5Wu",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/query-j7vk3K",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!cluster-*"
+      ],
+      "Condition": {
+        "ArnEquals": {
+          "aws:PrincipalArn": [
+            "arn:aws:iam::803964124311:role/tcss562-sync-load-exec",
+            "arn:aws:iam::803964124311:role/tcss562-sync-query-exec",
+            "arn:aws:iam::803964124311:role/tcss562-sync-init-exec"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "AllowV2PrepareOwnSecretOnly",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "secretsmanager:GetSecretValue",
+      "Resource": "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/prepare-v2-V7HIoO",
+      "Condition": {
+        "ArnEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::803964124311:role/tcss562-sync-prepare-round-role"
+        }
+      }
+    },
+    {
+      "Sid": "RdsAdminRead0491946ac6344582beea20abdbbe6299",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": [
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:DescribeSecret"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:rds!db-ada3daf6-328b-43e2-a2d2-57554f59cec8-iqHI2M",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2"
+        },
+        "ArnEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::803964124311:role/tcss562-sync-rds-admin-once-role"
+        }
+      }
+    },
+    {
+      "Sid": "RdsAdminCreate0491946ac6344582beea20abdbbe6299",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:TagResource"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/prepare-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/load-??????",
+        "arn:aws:secretsmanager:us-east-2:803964124311:secret:tcss562-sync/rds-v1/query-??????"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-2",
+          "aws:RequestTag/Project": "tcss562-sync",
+          "aws:RequestTag/InitializationId": "0491946a-c634-4582-beea-20abdbbe6299"
+        },
+        "ForAllValues:StringEquals": {
+          "aws:TagKeys": [
+            "Project",
+            "InitializationId"
+          ]
+        },
+        "Null": {
+          "aws:TagKeys": "false"
+        },
+        "ArnEquals": {
+          "aws:PrincipalArn": "arn:aws:iam::803964124311:role/tcss562-sync-rds-admin-once-role"
+        }
+      }
+    }
+  ]
+}

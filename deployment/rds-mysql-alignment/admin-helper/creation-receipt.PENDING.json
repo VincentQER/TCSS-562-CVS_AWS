@@ -1,0 +1,12 @@
+{
+  "status": "PENDING_NOT_A_CREATION_RECEIPT",
+  "initializationId": "0491946a-c634-4582-beea-20abdbbe6299",
+  "account": "803964124311",
+  "region": "us-east-2",
+  "createdResources": [],
+  "endpointId": "vpce-0af3bbbb027193da6",
+  "temporaryEndpointSids": [
+    "RdsAdminRead0491946ac6344582beea20abdbbe6299",
+    "RdsAdminCreate0491946ac6344582beea20abdbbe6299"
+  ]
+}

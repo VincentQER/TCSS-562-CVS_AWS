@@ -1,0 +1,70 @@
+{
+  "status": "REVIEW_ONLY_NOT_APPLIED",
+  "account": "803964124311",
+  "profile": "tcss562-admin",
+  "region": "us-east-2",
+  "singleCloudMutation": "lambda:UpdateFunctionConfiguration (Description only)",
+  "request": {
+    "FunctionName": "tcss562-sync-rds-admin-once",
+    "RevisionId": "0ed3476c-d39c-4913-9dda-5431717c68ae",
+    "Description": "RDS exact Secret policy checkpoint 94057f0b70d39872; initialization 0491946a-c634-4582-beea-20abdbbe6299"
+  },
+  "beforeImage": {
+    "LastModified": "2026-11-27T04:05:49.000+0000",
+    "RevisionId": "0ed3476c-d39c-4913-9dda-5431717c68ae",
+    "CodeSha256": "sHkUSACQbU1TLjsAM25UPitomiyg+MVP31+pYrcICZU=",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "Description": "",
+    "Role": "arn:aws:iam::803964124311:role/tcss562-sync-rds-admin-once-role",
+    "Handler": "edu.uw.tcss562.tlq.RdsAdminOnceHandler::handleRequest",
+    "MemorySize": 512,
+    "Timeout": 120,
+    "VpcConfig": {
+      "SubnetIds": [
+        "subnet-0e2f2a32aa80c0f5f",
+        "subnet-0bc4a5d74fc15d7c9"
+      ],
+      "SecurityGroupIds": [
+        "sg-0eb53de41b6e5211c"
+      ],
+      "VpcId": "vpc-064db30f86f55ef36",
+      "Ipv6AllowedForDualStack": false
+    },
+    "Runtime": "java21",
+    "Architectures": [
+      "x86_64"
+    ]
+  },
+  "requiredBeforeApply": [
+    "Exact identity and current RevisionId/config/hash match",
+    "All three Secret pins/owners match",
+    "Current phase-B role and endpoint unchanged",
+    "No active helper invocation/unresolved round lock"
+  ],
+  "preserve": [
+    "IAM policies",
+    "execution role",
+    "Secret values/versions/tags",
+    "handler/runtime/memory/timeout/VPC/environment/code",
+    "business functions",
+    "all old resources/reports"
+  ],
+  "afterApply": [
+    "Read-only Active/Successful and new RevisionId acceptance",
+    "Verify code/role/all operational configuration unchanged",
+    "Only after explicit authorization: ONE inspectExactRecovery using the existing three pins, no DDL",
+    "Correlate new CloudTrail sessionCreationDate, actual version fields and all three successful requests",
+    "Only after acceptance: first resumeExactRecovery then reviewed deployment/single1K/scoped cleanup"
+  ],
+  "stopOn": [
+    "Any error or uncertain submission",
+    "Unexpected drift",
+    "New inspection failure"
+  ],
+  "automaticRetry": false,
+  "automaticRollback": false,
+  "additionalIamGrantProposed": false,
+  "diagnosticLimitation": "Credential creation before the grant plus absent helper refresh is a documented workflow gap, not proof of every internal historical authorization decision.",
+  "officialBasis": "https://docs.aws.amazon.com/lambda/latest/dg/permissions-executionrole-update.html"
+}
